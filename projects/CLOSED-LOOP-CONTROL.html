@@ -37,7 +37,7 @@
       <div class="case-copy">
         <p class="summary">Our team built a cart that carries a 12 in aluminum bar standing upright, drives out a set distance, and comes back to where it started, using encoder feedback so the bar never tips.</p>
         <p>The bar is not fastened down, so if the cart speeds up or slows down too hard, it falls over. That turns a simple drive into a control problem: the cart has to be fast, stop exactly on target, and never accelerate past the point where the bar tips. An Arduino reads a motor encoder 25 times a second and runs position and speed control loops on a speed profile limited by the bar’s tipping acceleration.</p>
-        <p>This page follows the project in order: <a class="inline-link" href="#challenge">the challenge</a>, <a class="inline-link" href="#design">the design and CAD</a>, <a class="inline-link" href="#fabrication">fabrication</a>, <a class="inline-link" href="#control">the control system and code</a>, and <a class="inline-link" href="#testing">testing and the final trials</a>.</p>
+        <p>This page follows the project in order: <a class="inline-link" href="#challenge">the challenge</a>, <a class="inline-link" href="#design">the design and CAD</a>, <a class="inline-link" href="#motion-study">the SolidWorks motion study</a>, <a class="inline-link" href="#fabrication">fabrication</a>, <a class="inline-link" href="#control">the control system and code</a>, and <a class="inline-link" href="#testing">testing and the final trials</a>.</p>
         <div class="outcomes"><h3>Key Work &amp; Outcomes</h3><ul>
           <li>Completed out-and-back trials at 5, 7, and 10 ft with the bar standing at the end of each run.</li>
           <li>Planned every run against the bar’s theoretical tipping acceleration of 2.68 ft/s², using only 35% of it.</li>
@@ -86,7 +86,23 @@
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-axle.png" alt="CAD model of the axle"><figcaption>Axle</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-motor.png" alt="CAD model of the motor with its mount"><figcaption>Motor and mount</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-bar.png" alt="CAD model of the 12 in 80/20 bar"><figcaption>The 1 × 1 × 12 in bar</figcaption></figure>
-          <figure class="evidence-item fit"><img src="../assets/images/cart-cad-sim-iso.png" alt="SolidWorks motion model of a cart carrying the bar along a long platform"><figcaption>SolidWorks motion model: the cart and bar on a moving platform</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="motion-study" aria-label="SolidWorks motion study">
+      <div><p class="eyebrow">Motion study</p><h2>Simulating The Cart In SolidWorks</h2></div>
+      <div class="case-copy">
+        <p class="summary">We also set up a SolidWorks motion study of the cart carrying the bar along a long platform, with gravity acting on every part.</p>
+        <p>The simplified model has the platform, the cart body, its four wheels, and the free-standing bar. We ran two 6-second studies that drive the cart in different ways:</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Study</th><th scope="col">Setup</th><th scope="col">What happens</th></tr></thead><tbody>
+          <tr><td>Motion Study 1</td><td>Gravity and a linear motor pushing the cart</td><td>The bar does not stay upright: the cart and bar leave the platform</td></tr>
+          <tr><td>Motion Study 2</td><td>Gravity and a rotary motor turning the wheels</td><td>The cart rolls along the platform with the bar standing</td></tr>
+        </tbody></table></div>
+        <div class="evidence-grid">
+          <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-motion-study-1.mp4"></video><figcaption>Motion Study 1: linear motor and gravity</figcaption></figure>
+          <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-motion-study-2.mp4"></video><figcaption>Motion Study 2: rotary motor on the wheels and gravity</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/cart-cad-sim-iso.png" alt="SolidWorks motion model of a cart carrying the bar along a long platform"><figcaption>The motion study model: platform, cart, wheels, and bar</figcaption></figure>
         </div>
       </div>
     </section>
