@@ -72,7 +72,7 @@
         <p>A geared DC motor with a quadrature encoder drives the axle through a timing belt on matching pulleys (1:1). The wheels roll on an effective diameter of 3.987 in, calibrated from test runs, and the encoder gives 975 counts per wheel turn, so the cart knows its position to about 0.013 in.</p>
         <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Part</th><th scope="col">Details</th></tr></thead><tbody>
           <tr><td>Platform</td><td>5 × 8 in, ¼ in plywood, laser cut with mounting holes</td></tr>
-          <tr><td>Wheels</td><td>Four spoked wheels, 3D printed; 3.987 in effective rolling diameter</td></tr>
+          <tr><td>Wheels</td><td>Four spoked wheels, 3D printed: 4.0 in (101.6 mm) diameter, ½ in (12.7 mm) wide; 3.987 in effective rolling diameter, calibrated from test runs</td></tr>
           <tr><td>Axles and axle mounts</td><td>Two axles held under the platform by axle mounts</td></tr>
           <tr><td>Drive</td><td>20:1 geared DC motor with quadrature encoder, belt-driven 1:1 to the axle; 240 rpm at full power</td></tr>
           <tr><td>Electronics</td><td>Arduino Uno and L298N H-bridge motor driver, powered through a tether</td></tr>
@@ -83,7 +83,8 @@
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-car-front.png" alt="Side view of the cart model with the bar standing on it"><figcaption>Side view: the bar standing on the platform</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-car-top.png" alt="Top view of the cart model with the Arduino and motor driver"><figcaption>Top view: Arduino, motor driver, and the bar’s footprint</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-platform.png" alt="CAD model of the plywood platform with mounting holes"><figcaption>Platform</figcaption></figure>
-          <figure class="evidence-item fit"><img src="../assets/images/cart-cad-wheel-final.png" alt="CAD model of the spoked wheel"><figcaption>Wheel</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/cart-cad-wheel-rim-face.png" alt="Face-on render of the 3D-printed spoked wheel"><figcaption>Wheel, from the 3D-print file: 4.0 in diameter</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/cart-cad-wheel-rim.png" alt="Angled render of the 3D-printed spoked wheel"><figcaption>Wheel, angled view: ½ in wide</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-axle-mount.png" alt="CAD model of the axle mount"><figcaption>Axle mount</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-axle.png" alt="CAD model of the axle"><figcaption>Axle</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-motor.png" alt="CAD model of the motor with its mount"><figcaption>Motor and mount</figcaption></figure>
@@ -115,7 +116,7 @@
         <p>Motion Study 2 replaces the linear motor with a rotary motor driving the wheels at the motor’s top speed of 240 rpm (25.13 rad/s). Through the 4.0 in rack and pinion, that moves the cart at 4.19 ft/s.</p>
         <div class="evidence-grid">
           <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-motion-study-1.mp4"></video><figcaption>Motion Study 1: linear motor at 0.8128 m/s² (2.67 ft/s²)</figcaption></figure>
-          <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-motion-study-2.mp4"></video><figcaption>Motion Study 2: rotary motor on a wheel at 240 rpm</figcaption></figure>
+          <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-motion-study-2-side.mp4"></video><figcaption>Motion Study 2, side view: the cart rolls the length of the 10 ft floor at 240 rpm (4.19 ft/s)</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-sim-iso.png" alt="SolidWorks motion model of the cart and bar on a 10 ft floor"><figcaption>The motion model: 10 ft floor, cart, wheels, and bar</figcaption></figure>
         </div>
 
