@@ -40,7 +40,9 @@
         <p>This page follows the project in order: <a class="inline-link" href="#challenge">the challenge</a>, <a class="inline-link" href="#design">the design and CAD</a>, <a class="inline-link" href="#motion-study">the SolidWorks simulation</a>, <a class="inline-link" href="#fabrication">fabrication</a>, <a class="inline-link" href="#control">the control system and code</a>, and <a class="inline-link" href="#testing">testing and the final trials</a>.</p>
         <div class="outcomes"><h3>Key Work &amp; Outcomes</h3><ul>
           <li>Completed out-and-back trials at 5, 7, and 10 ft with the bar standing at the end of each run.</li>
-          <li>Derived a tipping acceleration of 2.68 ft/s² and checked it in a SolidWorks Motion model (0.8128 m/s², 99.5% of theory).</li>
+          <li>Derived a tipping acceleration of 2.68 ft/s² and matched it exactly in a SolidWorks Motion model.</li>
+          <li>Record simulation time: the cart crosses 10 ft in about 2.8 s at the motor’s 240 rpm top speed.</li>
+          <li>Completed the 10 ft out-and-back trial in about 14 s (timed from the video), matching the firmware’s planned 14.1 s.</li>
           <li>Calculated a fastest possible 10 ft-and-back cycle of 7.90 s with our 4.0 in wheels at 240 rpm.</li>
           <li>Planned the real runs at only 35% of the tipping limit, so the bar never tipped in the final trials.</li>
           <li>Wrote closed-loop Arduino firmware with a position loop, a speed loop with feed-forward, and an acceleration limit on every correction.</li>
@@ -78,6 +80,15 @@
           <tr><td>Electronics</td><td>Arduino Uno and L298N H-bridge motor driver, powered through a tether</td></tr>
           <tr><td>Payload</td><td>1 × 1 × 12 in 80/20 1010 aluminum bar, standing free</td></tr>
         </tbody></table></div>
+        <h3>Layout sketches</h3>
+        <p>These line drawings, taken from the SolidWorks model, show how the parts are laid out on the cart: the two axles in their mounts, the motor between them, the Arduino and motor driver to either side, and the bar standing at one corner.</p>
+        <div class="evidence-grid">
+          <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-top.png" alt="Top-view line drawing of the cart layout with axles, motor, Arduino, and motor driver"><figcaption>Top view: axles, motor, Arduino, motor driver, and the bar’s footprint</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-iso.png" alt="Isometric line drawing of the cart components and the upright bar"><figcaption>Isometric view of the layout</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-front.png" alt="Side line drawing of the cart with the bar standing"><figcaption>Side view</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-right.png" alt="End line drawing of the cart with the bar standing"><figcaption>End view</figcaption></figure>
+        </div>
+        <h3>CAD model</h3>
         <div class="evidence-grid">
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-car-trimetric.png" alt="SolidWorks model of the cart carrying the upright bar"><figcaption>Full cart assembly with the bar</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-car-front.png" alt="Side view of the cart model with the bar standing on it"><figcaption>Side view: the bar standing on the platform</figcaption></figure>
@@ -110,13 +121,13 @@
         </tbody></table></div>
 
         <h3>Stage 3: Linear motor at the tipping acceleration</h3>
-        <p>Motion Study 1 drives the cart with a linear motor at a constant acceleration of 0.8128 m/s² (2.67 ft/s²). That is 99.5% of the Stage 1 theoretical limit of 2.68 ft/s², the point where the bar’s weight shifts entirely onto its back edge. Because the acceleration holds for the whole 6 s study, the cart runs off the end of the 10 ft floor in the animation.</p>
+        <p>Motion Study 1 drives the cart with a linear motor to find the acceleration at which the bar starts to tip. The simulation put the tipping point at <strong>2.68 ft/s²</strong>, the same value as the Stage 1 theory, so the model needed no correction. The run shown here holds an acceleration just below the limit, 0.8128 m/s² (2.67 ft/s²), for the full 6 s, so the cart runs off the end of the 10 ft floor in the animation.</p>
 
         <h3>Stage 4: Rotary motor and wheels</h3>
-        <p>Motion Study 2 replaces the linear motor with a rotary motor driving the wheels at the motor’s top speed of 240 rpm (25.13 rad/s). Through the 4.0 in rack and pinion, that moves the cart at 4.19 ft/s.</p>
+        <p>Motion Study 2 replaces the linear motor with a rotary motor driving the wheels at the motor’s top speed of 240 rpm (25.13 rad/s), coupled to the cart’s travel through the 4.0 in rack and pinion. <strong>Record time: in this motion study the cart crosses the 10 ft floor in about 2.8 s.</strong></p>
         <div class="evidence-grid">
-          <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-motion-study-1.mp4"></video><figcaption>Motion Study 1: linear motor at 0.8128 m/s² (2.67 ft/s²)</figcaption></figure>
-          <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-motion-study-2-side.mp4"></video><figcaption>Motion Study 2, side view: the cart rolls the length of the 10 ft floor at 240 rpm (4.19 ft/s)</figcaption></figure>
+          <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-motion-study-1.mp4"></video><figcaption>Motion Study 1: linear motor at 0.8128 m/s² (2.67 ft/s²), just below the 2.68 ft/s² tipping point</figcaption></figure>
+          <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-motion-study-2-side.mp4"></video><figcaption>Motion Study 2, side view: the cart crosses the 10 ft floor in about 2.8 s at 240 rpm</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-sim-iso.png" alt="SolidWorks motion model of the cart and bar on a 10 ft floor"><figcaption>The motion model: 10 ft floor, cart, wheels, and bar</figcaption></figure>
         </div>
 
@@ -201,6 +212,7 @@ float u = KFF * cmdRPM + KP * (cmdRPM - measRPM);</code></pre>
         <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Cycle time (10 ft and back)</th><th scope="col">Acceleration used</th><th scope="col">Time</th></tr></thead><tbody>
           <tr><td>Fastest possible with our wheels (Stage 5)</td><td>100% of a<sub>tip</sub></td><td>7.90 s</td></tr>
           <tr><td>Planned by the firmware</td><td>35% out, 30% back, plus a 0.5 s pause</td><td>14.1 s</td></tr>
+          <tr><td>Measured, 10 ft trial (timed from the video)</td><td>Firmware plan</td><td>About 14 s</td></tr>
         </tbody></table></div>
         <p>The firmware deliberately runs well below the simulated optimum. The simulation is an ideal rigid model, while the real cart has to correct its position and speed as it goes, and each correction adds a little acceleration on top of the plan. Running at the theoretical limit would leave no room for that, so the plan trades about 6 s for a wide safety margin.</p>
         <div class="evidence-grid">
