@@ -28,7 +28,7 @@
 
     <!-- The first image is the large hero image. -->
     <section class="project-gallery shell" aria-label="Project photos">
-      <img src="../assets/images/cart-side-hero.jpg" alt="The finished cart on a table: red 3D-printed wheels, a plywood platform, an Arduino, a motor driver, and the motor">
+      <img src="../assets/images/cart-side-hero.jpg" alt="The finished cart on a table: red 3D-printed wheels, a plywood platform, an Arduino, a motor driver, and the copper counterweight">
     </section>
 
     <!-- EDIT PROJECT DESCRIPTION AND OUTCOMES -->
@@ -37,14 +37,14 @@
       <div class="case-copy">
         <p class="summary">Our team built a cart that carries a 12 in aluminum bar standing upright, drives out a set distance, and comes back to where it started, using encoder feedback so the bar never tips.</p>
         <p>The bar is not fastened down, so if the cart speeds up or slows down too hard, it falls over. That turns a simple drive into a control problem: the cart has to be fast, stop exactly on target, and never accelerate past the point where the bar tips. An Arduino reads a motor encoder 25 times a second and runs position and speed control loops on a speed profile limited by the bar’s tipping acceleration.</p>
-        <p>This page follows the project in order: <a class="inline-link" href="#challenge">the challenge</a>, <a class="inline-link" href="#design">the design and CAD</a>, <a class="inline-link" href="#motion-study">the SolidWorks simulation</a>, <a class="inline-link" href="#fabrication">fabrication</a>, <a class="inline-link" href="#control">the control system and code</a>, and <a class="inline-link" href="#testing">testing and the final trials</a>.</p>
+        <p>This page follows the project in order: <a class="inline-link" href="#challenge">the challenge</a>, <a class="inline-link" href="#design">the design and CAD</a>, <a class="inline-link" href="#motion-study">the SolidWorks simulation</a>, <a class="inline-link" href="#fabrication">fabrication</a>, <a class="inline-link" href="#control">the control system and code</a>, <a class="inline-link" href="#strategy">why we chose accuracy over speed</a>, and <a class="inline-link" href="#testing">testing and the final trials</a>.</p>
         <div class="outcomes"><h3>Key Work &amp; Outcomes</h3><ul>
           <li>Completed out-and-back trials at 5, 7, and 10 ft with the bar standing at the end of each run.</li>
           <li>Derived a tipping acceleration of 2.68 ft/s² and matched it exactly in a SolidWorks Motion model.</li>
           <li>Record simulation time: the cart crosses 10 ft in about 2.8 s at the motor’s 240 rpm top speed.</li>
           <li>Completed the 10 ft out-and-back trial in about 14 s (timed from the video), matching the firmware’s planned 14.1 s.</li>
           <li>Calculated a fastest possible 10 ft-and-back cycle of 7.90 s with our 4.0 in wheels at 240 rpm.</li>
-          <li>Planned the real runs at only 35% of the tipping limit, so the bar never tipped in the final trials.</li>
+          <li>Chose accuracy over raw speed: planned the real runs at only 35% of the tipping limit and stopped each leg on the encoder, so every final trial ended on its mark with the bar standing.</li>
           <li>Wrote closed-loop Arduino firmware with a position loop, a speed loop with feed-forward, and an acceleration limit on every correction.</li>
           <li>Designed the cart in SolidWorks, laser-cut the plywood platform, and 3D printed the wheels.</li>
         </ul></div>
@@ -71,34 +71,36 @@
       <div><p class="eyebrow">Design &amp; CAD</p><h2>A Low, Wide Cart</h2></div>
       <div class="case-copy">
         <p class="summary">The cart was modeled in SolidWorks around a 5 × 8 in plywood platform, with the electronics and the bar mounted on top.</p>
-        <p>A geared DC motor with a quadrature encoder drives the axle through a timing belt on matching pulleys (1:1). The wheels roll on an effective diameter of 3.987 in, calibrated from test runs, and the encoder gives 975 counts per wheel turn, so the cart knows its position to about 0.013 in.</p>
+        <p>A geared DC motor with a quadrature encoder drives the axle through a timing belt on matching pulleys (1:1). The wheels roll on an effective diameter of 3.987 in, calibrated from test runs, and the encoder gives 975 counts per wheel turn, so the cart knows its position to about 0.013 in. A 0.451 kg copper cylinder sits beside the bar as a counterweight; at about 40% of the cart’s modeled mass, it helps balance the cart.</p>
         <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Part</th><th scope="col">Details</th></tr></thead><tbody>
           <tr><td>Platform</td><td>5 × 8 in, ¼ in plywood, laser cut with mounting holes</td></tr>
           <tr><td>Wheels</td><td>Four spoked wheels, 3D printed: 4.0 in (101.6 mm) diameter, ½ in (12.7 mm) wide; 3.987 in effective rolling diameter, calibrated from test runs</td></tr>
           <tr><td>Axles and axle mounts</td><td>Two axles held under the platform by axle mounts</td></tr>
           <tr><td>Drive</td><td>20:1 geared DC motor with quadrature encoder, belt-driven 1:1 to the axle; 240 rpm at full power</td></tr>
           <tr><td>Electronics</td><td>Arduino Uno and L298N H-bridge motor driver, powered through a tether</td></tr>
+          <tr><td>Counterweight</td><td>Copper cylinder, 1.5 in diameter × 1.75 in tall, 0.451 kg, mounted beside the bar to balance the cart</td></tr>
           <tr><td>Payload</td><td>1 × 1 × 12 in 80/20 1010 aluminum bar, standing free</td></tr>
         </tbody></table></div>
         <h3>Layout sketches</h3>
-        <p>These sketch-style drawings, made from the SolidWorks model, show how the cart is laid out: the plywood platform on two axles and four wheels, the motor underneath between the axles, the Arduino and motor driver on top, and the bar standing at one corner.</p>
+        <p>These sketch-style drawings, made from the SolidWorks model, show how the cart is laid out: the plywood platform on two axles and four wheels, the motor underneath between the axles, the Arduino and motor driver on top, and the bar standing at one corner with the copper counterweight beside it.</p>
         <div class="evidence-grid">
-          <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-top.png" alt="Top-view sketch of the cart: platform, axles, wheels, Arduino, motor driver, and the bar’s footprint"><figcaption>Top view: platform, axles and wheels, Arduino, motor driver, and the bar’s footprint</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-top.png" alt="Top-view sketch of the cart: platform, wheels, Arduino, motor driver, copper counterweight, and the bar’s footprint"><figcaption>Top view: platform and wheels, Arduino, motor driver, counterweight, and the bar’s footprint</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-iso.png" alt="Angled sketch of the cart with its four wheels and the upright bar"><figcaption>Angled view of the full cart with the bar</figcaption></figure>
-          <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-front.png" alt="Side sketch of the cart showing the wheels, motor, and the bar standing"><figcaption>Side view: wheels, motor, and the bar</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-front.png" alt="Side sketch of the cart showing the wheels, motor, counterweight, and the bar standing"><figcaption>Side view: wheels, motor below the platform, counterweight, and the bar</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-right.png" alt="Second angled sketch of the cart from the other side"><figcaption>Angled view from the other side</figcaption></figure>
         </div>
         <h3>CAD model</h3>
         <div class="evidence-grid">
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-car-trimetric.png" alt="SolidWorks model of the cart carrying the upright bar"><figcaption>Full cart assembly with the bar</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-car-front.png" alt="Side view of the cart model with the bar standing on it"><figcaption>Side view: the bar standing on the platform</figcaption></figure>
-          <figure class="evidence-item fit"><img src="../assets/images/cart-cad-car-top.png" alt="Top view of the cart model with the Arduino and motor driver"><figcaption>Top view: Arduino, motor driver, and the bar’s footprint</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/cart-cad-car-top.png" alt="Top view of the cart model with the Arduino, motor driver, and copper counterweight"><figcaption>Top view: Arduino, motor driver, counterweight, and the bar’s footprint</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-platform.png" alt="CAD model of the plywood platform with mounting holes"><figcaption>Platform</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-wheel-rim-face.png" alt="Face-on render of the 3D-printed spoked wheel"><figcaption>Wheel, from the 3D-print file: 4.0 in diameter</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-wheel-rim.png" alt="Angled render of the 3D-printed spoked wheel"><figcaption>Wheel, angled view: ½ in wide</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-axle-mount.png" alt="CAD model of the axle mount"><figcaption>Axle mount</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-axle.png" alt="CAD model of the axle"><figcaption>Axle</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-motor.png" alt="CAD model of the motor with its mount"><figcaption>Motor and mount</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/cart-cad-weight.png" alt="CAD model of the copper counterweight cylinder"><figcaption>Copper counterweight: 1.5 in × 1.75 in, 0.451 kg</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-bar.png" alt="CAD model of the 12 in 80/20 bar"><figcaption>The 1 × 1 × 12 in bar</figcaption></figure>
         </div>
       </div>
@@ -153,7 +155,7 @@
         <div class="evidence-grid">
           <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-laser-cutting.mp4"></video><figcaption>Laser cutting the plywood base platform</figcaption></figure>
           <figure class="evidence-item"><img src="../assets/images/cart-side.jpg" alt="Side view of the finished cart with red spoked wheels"><figcaption>Finished cart, side view</figcaption></figure>
-          <figure class="evidence-item"><img src="../assets/images/cart-top.jpg" alt="Top view of the cart showing the Arduino, motor driver, motor, and wiring"><figcaption>Top view: Arduino, L298N driver, and motor</figcaption></figure>
+          <figure class="evidence-item"><img src="../assets/images/cart-top.jpg" alt="Top view of the cart showing the Arduino, motor driver, copper counterweight, and wiring"><figcaption>Top view: Arduino, L298N driver, and the copper counterweight</figcaption></figure>
           <figure class="evidence-item"><img src="../assets/images/cart-angled.jpg" alt="Angled view of the cart on a table"><figcaption>Angled view of the assembled cart</figcaption></figure>
           <figure class="evidence-item"><img src="../assets/images/cart-rear.jpg" alt="Rear view of the cart with the tether cable"><figcaption>Rear view, with the power tether</figcaption></figure>
         </div>
@@ -197,6 +199,23 @@ float u = KFF * cmdRPM + KP * (cmdRPM - measRPM);</code></pre>
       </div>
     </section>
 
+    <section class="case-grid shell" id="strategy" aria-label="Accuracy over speed">
+      <div><p class="eyebrow">Strategy</p><h2>Accuracy Over Speed</h2></div>
+      <div class="case-copy">
+        <p class="summary">It was a race, but we designed the cart to finish every run cleanly rather than to chase the fastest possible time.</p>
+        <p>The competition rules made a fast but risky run worthless. If the bar toppled, the run failed. The clock only stopped once the bar had stopped moving, so a run that ended with the bar rocking lost time anyway. And the competition distance was only announced on the day, so the cart had to work at any distance from 5 to 10 ft without retuning. A cart that was quick on a good run but tipped one time in five would lose to one that was a few seconds slower every time.</p>
+        <p>So every part of the design leans toward accuracy and repeatability:</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Choice</th><th scope="col">What it costs</th><th scope="col">What it buys</th></tr></thead><tbody>
+          <tr><td>Accelerate at 35% of the tipping limit (30% on the way back)</td><td>A slower cycle than the 7.90 s optimum</td><td>A wide margin before the bar can tip</td></tr>
+          <tr><td>Cap every correction at 60% of the tipping limit</td><td>Slower recovery from errors</td><td>Corrections can never jerk the bar over</td></tr>
+          <tr><td>Finish each leg on the encoder, within 0.6 in and stopped</td><td>A short settle at each end</td><td>The cart stops on target, not when a timer runs out</td></tr>
+          <tr><td>Pause 0.5 s at the far end</td><td>Half a second per run</td><td>The bar stops rocking before the cart reverses</td></tr>
+          <tr><td>Change only one number for a new distance</td><td>No per-distance tuning</td><td>The same proven settings at any distance from 5 to 10 ft</td></tr>
+        </tbody></table></div>
+        <p>Together these choices cost about 6 s against the simulated optimum, 14.1 s planned versus 7.90 s. In return, the cart finished every one of its 5, 7, and 10 ft trials back on its starting mark with the bar still standing.</p>
+      </div>
+    </section>
+
     <section class="case-grid shell" id="testing" aria-label="Testing and final trials">
       <div><p class="eyebrow">Testing &amp; trials</p><h2>From Falling Bars To Clean Runs</h2></div>
       <div class="case-copy">
@@ -214,7 +233,7 @@ float u = KFF * cmdRPM + KP * (cmdRPM - measRPM);</code></pre>
           <tr><td>Planned by the firmware</td><td>35% out, 30% back, plus a 0.5 s pause</td><td>14.1 s</td></tr>
           <tr><td>Measured, 10 ft trial (timed from the video)</td><td>Firmware plan</td><td>About 14 s</td></tr>
         </tbody></table></div>
-        <p>The firmware deliberately runs well below the simulated optimum. The simulation is an ideal rigid model, while the real cart has to correct its position and speed as it goes, and each correction adds a little acceleration on top of the plan. Running at the theoretical limit would leave no room for that, so the plan trades about 6 s for a wide safety margin.</p>
+        <p>The firmware deliberately runs well below the simulated optimum, trading about 6 s for a wide safety margin; see <a class="inline-link" href="#strategy">accuracy over speed</a> for why.</p>
         <div class="evidence-grid">
           <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-trial-5ft.mp4"></video><figcaption>5 ft trial</figcaption></figure>
           <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-trial-7ft.mp4"></video><figcaption>7 ft trial</figcaption></figure>
