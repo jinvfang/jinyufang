@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A spur-gear gearbox designed in SolidWorks, programmed in Fusion CAM, and machined on CNC and manual mills and lathes to lift a 6.35 kg weight with a small DC motor. Intro to CAD/CAM project by Jinyu Fang.">
+  <title>Gearbox Design &amp; Manufacturing | Jinyu Fang</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="project-body">
+  <header class="site-header project-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="../index.html#home"><span>JF</span> Jinyu Fang</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links"><a href="../index.html#home">Home</a><a href="../index.html#about">About Me</a><a href="../index.html#resume">Resume</a><a href="../index.html#portfolio">Portfolio</a></div>
+    </nav>
+  </header>
+
+  <main class="project-main">
+    <!-- EDIT PROJECT HEADER -->
+    <header class="project-hero shell">
+      <a class="back-link" href="../index.html#portfolio">← All projects</a>
+      <p class="eyebrow">Design &amp; Fabrication</p>
+      <h1>Gearbox Design &amp; Manufacturing</h1>
+      <div class="project-meta"><span>Gear-Train Analysis &amp; CAM Programmer</span><span>Intro to CAD/CAM, Boston University · Team project</span><span>Nov 2026 — Dec 2026</span></div>
+    </header>
+
+    <!-- The first image is the large hero image. -->
+    <section class="project-gallery shell" aria-label="Project photos">
+      <img src="../assets/images/gearbox-cad-assembly.jpg" alt="SolidWorks assembly of the gearbox on the motor fixture, with the acrylic cover, pulley, and lifting string">
+    </section>
+
+    <!-- EDIT PROJECT DESCRIPTION AND OUTCOMES -->
+    <section class="case-grid shell">
+      <div><p class="eyebrow">Project overview</p><h2>A Gearbox Built From Calculation To Lift.</h2></div>
+      <div class="case-copy">
+        <p class="summary">Our team designed, machined, and assembled a single-stage spur-gear gearbox that lets a small 100 RPM DC motor lift a hanging weight 2 ft off the floor.</p>
+        <p>The motor, its fixture, the coupler, and a set of spur gears were provided. Everything else was ours to design and make: the gearbox casing, the acrylic cover, the input and output shafts, and the pulley that winds up the string. I was in charge of the torque calculations that set the gear ratio and shaft size, and of the Fusion CAM programming for the casing. I also helped with the CNC machining and final assembly.</p>
+        <p>This page follows the project in order: <a class="inline-link" href="#challenge">the challenge</a>, <a class="inline-link" href="#analysis">the gear-train analysis</a>, <a class="inline-link" href="#design">the CAD design</a>, <a class="inline-link" href="#cam">the CAM toolpaths</a>, <a class="inline-link" href="#manufacturing">manufacturing and assembly</a>, <a class="inline-link" href="#testing">testing</a>, and <a class="inline-link" href="#lessons">what I would change</a>.</p>
+        <div class="outcomes"><h3>Key Work &amp; Outcomes</h3><ul>
+          <li>Lifted 6.35 kg over 2 ft in 30 s on test day.</li>
+          <li>Chose an 18:24 gear pair (ratio 1.33) and sized the output shaft at 0.325 in, under the 0.437 in limit the motor torque allows.</li>
+          <li>Calculated a motor torque of 2.60 kgf·cm with a 20% loss allowance, a 25.7% margin under the motor’s 3.5 kgf·cm rating.</li>
+          <li>Matched the ideal motor torque (2.17 kgf·cm) to a SolidWorks motion study (2.18 kgf·cm) within 0.01 kgf·cm.</li>
+          <li>Programmed the HDPE casing in Fusion CAM: facing, adaptive roughing, boring, drilling, and contouring with three tools.</li>
+          <li>Made parts with six processes: CNC mill, CNC lathe, manual lathe, manual mill, laser cutter, and 3D printer.</li>
+          <li>Traced the 37% slower lift to the motor stalling near its torque limit, string building up on the pulley, and the casing twisting on its pins.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="challenge" aria-label="The challenge">
+      <div><p class="eyebrow">The challenge</p><h2>Lift 7 kg With A 3.5 kgf·cm Motor</h2></div>
+      <div class="case-copy">
+        <p class="summary">The gearbox had to turn a small motor’s output into enough torque to wind a 7 kg weight up a 2 ft string.</p>
+        <p>Gearboxes trade speed for torque between shafts, as in cars and industrial machinery. Here the trade had to work in both directions: enough torque to lift the load with a margin for friction, but as much speed as possible so the lift finishes quickly.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Requirement</th><th scope="col">Value</th></tr></thead><tbody>
+          <tr><td>Load</td><td>7 kg (reduced to 6.35 kg on test day)</td></tr>
+          <tr><td>Lift height</td><td>2.5 ft (reduced to 2 ft on test day)</td></tr>
+          <tr><td>Motor</td><td>Eccentric-shaft DC motor, 100 RPM, 3.5 kgf·cm maximum torque</td></tr>
+          <tr><td>Loss allowance</td><td>20% for mechanical and friction losses</td></tr>
+          <tr><td>Provided parts</td><td>Motor fixture, shaft coupler, and 24 DP spur gears with 18, 24, 36, and 48 teeth (0.75, 1.0, 1.5, and 2.0 in)</td></tr>
+          <tr><td>Parts to design and make</td><td>Gearbox casing, acrylic cover, input shaft, output shaft, and pulley</td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="analysis" aria-label="Gear-train analysis">
+      <div><p class="eyebrow">Gear-train analysis</p><h2>Sizing The Gears And The Output Shaft</h2></div>
+      <div class="case-copy">
+        <p class="summary">The gear ratio sets how large the output shaft can be: too large and the motor can’t lift the weight, too small and the shaft is too weak.</p>
+        <p>Of the four provided gears, we chose the simplest pairing, the two smallest: an 18-tooth driving gear and a 24-tooth driven gear.</p>
+        <p><strong>Gear ratio = T<sub>driven</sub> / T<sub>driving</sub> = 24 / 18 = 1.33</strong></p>
+        <p>With that ratio fixed, the largest output diameter the motor can turn under the full load and the 20% loss is</p>
+        <p><strong>D<sub>output,max</sub> = (Gear ratio × τ<sub>motor</sub>) / (1.20 × m) × 2 / 2.54 = 0.437 in</strong></p>
+        <p>That limit was below the 0.500 in shaft stock. We turned the output shaft down to 0.325 in, leaving 0.112 in for the 0.05 in pulley wall and the 1 mm string wrapped around it. A 0.325 in shaft gives a working radius of 0.413 cm, and each later step follows from it:</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Quantity</th><th scope="col">Equation</th><th scope="col">Result</th></tr></thead><tbody>
+          <tr><td>Load torque at the output</td><td>τ<sub>load</sub> = m · r<sub>working</sub></td><td>2.89 kgf·cm</td></tr>
+          <tr><td>Ideal motor torque</td><td>τ<sub>motor</sub> = τ<sub>load</sub> / Gear ratio</td><td>2.17 kgf·cm</td></tr>
+          <tr><td>Motor torque with 20% loss</td><td>1.20 × τ<sub>motor</sub></td><td>2.60 kgf·cm (25.7% under the 3.5 kgf·cm rating)</td></tr>
+          <tr><td>Tangential force on the gear teeth</td><td>F<sub>t</sub> = τ<sub>load</sub> / r<sub>gear</sub> (0.5 in)</td><td>2.28 kgf (22.3 N)</td></tr>
+          <tr><td>Output speed</td><td>ω<sub>out</sub> = ω<sub>motor</sub> / Gear ratio</td><td>75 RPM</td></tr>
+          <tr><td>Lift speed</td><td>v = ω<sub>out</sub> × 2π r<sub>working</sub></td><td>195 cm/min</td></tr>
+          <tr><td>Time to lift 2 ft (61 cm)</td><td>61 cm / v</td><td>18.8 s</td></tr>
+        </tbody></table></div>
+        <p>The gears are aluminum, with a yield strength of about 276 MPa, so a 22.3 N tooth force is far below anything that would deform them.</p>
+        <h3>Checking it in SolidWorks Motion</h3>
+        <p>A motion study of the full assembly lifting 7 kg reported a steady motor torque of 2.18 kgf·cm, 0.01 kgf·cm from the hand calculation. The study was set to a fixed 30 s run, so its lift is slower than the calculated 18.8 s.</p>
+        <div class="evidence-grid">
+          <figure class="evidence-item fit"><img src="../assets/images/gearbox-motor-torque.png" alt="SolidWorks Motion plot of motor torque against time, flat at about 2.18 kgf·cm"><figcaption>Motor torque from the motion study: a steady 2.18 kgf·cm</figcaption></figure>
+          <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/gearbox-motion-study.mp4"></video><figcaption>SolidWorks motion study of the gearbox winding up the string</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="design" aria-label="CAD design">
+      <div><p class="eyebrow">Design &amp; CAD</p><h2>Five Parts Around A Provided Motor</h2></div>
+      <div class="case-copy">
+        <p class="summary">Each part was modeled in SolidWorks to fit the provided motor fixture, coupler, and gears.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Part</th><th scope="col">Design</th></tr></thead><tbody>
+          <tr><td>Gearbox casing</td><td>Outer profile matches the motor fixture. Two 0.24 in shaft holes: the input in line with the motor coupler, the output 0.875 in below it. A 0.21 in deep pocket for each gear, plus two corner holes for the fixture’s locating pins.</td></tr>
+          <tr><td>Acrylic cover</td><td>Same outline as the casing, with two screw holes in opposite corners and one hole for the output shaft.</td></tr>
+          <tr><td>Input shaft</td><td>A 0.12 in D-flat for the motor coupler on one end and a 0.19 in D-flat for the 18-tooth gear on the other.</td></tr>
+          <tr><td>Output shaft</td><td>A single 0.19 in D-flat for the 24-tooth gear, turned down to 0.325 in where the pulley sits.</td></tr>
+          <tr><td>Pulley</td><td>A mushroom-shaped cap that presses onto the output shaft, holding the string in place while it winds.</td></tr>
+          <tr><td>Motor</td><td>Modeled from the given dimensions so the full assembly could be checked and simulated.</td></tr>
+        </tbody></table></div>
+        <div class="evidence-grid">
+          <figure class="evidence-item fit"><img src="../assets/images/gearbox-cad-casing.png" alt="CAD model of the gearbox casing with two overlapping gear pockets and shaft holes"><figcaption>Gearbox casing: gear pockets and shaft holes</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/gearbox-cad-cover.png" alt="CAD model of the acrylic cover with a single output shaft hole"><figcaption>Acrylic cover</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/gearbox-cad-input-shaft.jpg" alt="CAD model of the input shaft with D-flats on both ends"><figcaption>Input shaft: 0.12 in D-flat for the coupler, 0.19 in D-flat for the gear</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/gearbox-cad-output-shaft.png" alt="CAD model of the output shaft with one D-flat and a narrower pulley end"><figcaption>Output shaft: 0.19 in D-flat, 0.325 in pulley end</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/gearbox-cad-pulley-front.png" alt="Front view of the mushroom-shaped pulley"><figcaption>Pulley, front</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/gearbox-cad-pulley-back.png" alt="Back view of the pulley showing the hub that presses onto the shaft"><figcaption>Pulley, back: the hub that presses onto the shaft</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/gearbox-cad-motor.png" alt="CAD model of the DC motor"><figcaption>Motor, modeled from the given dimensions</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/gearbox-cad-assembly.jpg" alt="Full gearbox assembly on the motor fixture"><figcaption>Full assembly on the motor fixture</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="cam" aria-label="CAM toolpaths">
+      <div><p class="eyebrow">CAM toolpaths</p><h2>Programming The Casing In Fusion</h2></div>
+      <div class="case-copy">
+        <p class="summary">I programmed the casing in Fusion CAM from a 3.90 × 5.00 × 0.75 in HDPE block, using the lab’s standard CNC mill tools.</p>
+        <p>The work coordinates were set at the bottom-left corner of the stock. The program faces the top, clears the two gear pockets, bores and drills the shaft and pin holes, and finishes by cutting the outer profile.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Tool</th><th scope="col">Operation</th><th scope="col">Feed (in/min)</th><th scope="col">Purpose</th></tr></thead><tbody>
+          <tr><td>T1: ⅛ in flat end mill</td><td>Facing</td><td>55</td><td>Face the top of the stock</td></tr>
+          <tr><td>T1: ⅛ in flat end mill</td><td>2D adaptive roughing</td><td>55</td><td>Gear pockets</td></tr>
+          <tr><td>T1: ⅛ in flat end mill</td><td>Bore</td><td>55</td><td>Shaft holes in the gear pockets</td></tr>
+          <tr><td>T1: ⅛ in flat end mill</td><td>Drill</td><td>55</td><td>Locating-pin holes</td></tr>
+          <tr><td>T5: ¼ in spot drill</td><td>Drill</td><td>30</td><td>Shaft holes in the gear pockets</td></tr>
+          <tr><td>T2: ¼ in flat end mill</td><td>2D contour</td><td>80</td><td>Outer profile of the casing</td></tr>
+        </tbody></table></div>
+        <p>The program called for higher spindle speeds than the mill can run. The machine tops out at 10,000 RPM, so T1 and T2 ran at 10,000 RPM and T5 at 8,300 RPM.</p>
+        <div class="evidence-grid">
+          <figure class="evidence-item fit"><img src="../assets/images/gearbox-cam-toolpaths.jpg" alt="Fusion CAM simulation of the casing toolpaths on the HDPE stock"><figcaption>Fusion CAM simulation of the casing toolpaths</figcaption></figure>
+        </div>
+        <p><a class="inline-link" href="../assets/code/gearbox_casing.nc" download>Download the casing G-code (gearbox_casing.nc)</a></p>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="manufacturing" aria-label="Manufacturing and assembly">
+      <div><p class="eyebrow">Manufacturing &amp; assembly</p><h2>Milled, Turned, Laser Cut, And Printed</h2></div>
+      <div class="case-copy">
+        <p class="summary">Each part used a different process, and most of the difficulty came from getting tolerances right on small parts.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Part</th><th scope="col">Material</th><th scope="col">Process</th></tr></thead><tbody>
+          <tr><td>Gearbox casing</td><td>HDPE</td><td>CNC mill</td></tr>
+          <tr><td>Acrylic cover</td><td>Acrylic</td><td>Laser cutter</td></tr>
+          <tr><td>Input shaft</td><td>Steel</td><td>CNC lathe and manual mill</td></tr>
+          <tr><td>Output shaft</td><td>Steel</td><td>CNC lathe and manual mill</td></tr>
+          <tr><td>Pulley</td><td>PLA</td><td>3D printing</td></tr>
+        </tbody></table></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Part</th><th scope="col">Problem</th><th scope="col">Fix</th></tr></thead><tbody>
+          <tr><td>Casing</td><td>First CNC mill stock setup</td><td>Set up with lab assistants</td></tr>
+          <tr><td>Shafts</td><td>CNC lathe trial and error; D-flats too large</td><td>Trimmed 0.001 in on a manual lathe; D-flats cut on a manual mill</td></tr>
+          <tr><td>Acrylic cover</td><td>Laser camera misread clear acrylic; cut offset</td><td>Recut</td></tr>
+          <tr><td>Pulley</td><td>Thin 0.05 in wall printed poorly; bore too tight</td><td>Filed the bore; mallet-fit onto the shaft</td></tr>
+        </tbody></table></div>
+        <p>Assembly order: casing onto the motor fixture, shafts into place in line with the coupler, gears onto the shafts, the acrylic cover screwed down, and finally the pulley pressed on. The string was knotted around the pulley and taped so it could not slip before the weight was tied to the other end.</p>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="testing" aria-label="Testing">
+      <div><p class="eyebrow">Testing</p><h2>6.35 kg Off The Floor</h2></div>
+      <div class="case-copy">
+        <p class="summary">The finished gearbox lifted the weight the full 2 ft, but more slowly than calculated.</p>
+        <p>The test setup changed at the last minute: the table was lowered from 2.5 to 2 ft and the weight cut from 7 to 6.35 kg. With a lighter load the lift should have been faster than 18.8 s. Instead it took 30 s, with the motor stalling at times and the weight swinging. The casing also began twisting off the fixture, since only the locating pins held it, so we clamped it in place.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Result</th><th scope="col">Predicted (7 kg)</th><th scope="col">Measured (6.35 kg)</th></tr></thead><tbody>
+          <tr><td>Time to lift 2 ft</td><td>18.8 s</td><td>30 s</td></tr>
+          <tr><td>Lift speed</td><td>195 cm/min</td><td>122 cm/min (37% slower)</td></tr>
+          <tr><td>Output speed</td><td>75 RPM</td><td>About 47 RPM</td></tr>
+        </tbody></table></div>
+        <p>The slower lift points to the motor running close to its torque limit. Likely causes: the motor making less than its rated torque, the string building up on the pulley and pushing the working diameter toward the 0.437 in limit, and higher friction losses than the 20% allowed for.</p>
+        <div class="evidence-grid">
+          <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/gearbox-lift-test.mp4"></video><figcaption>Test day: the gearbox winds the 6.35 kg jug up 2 ft in about 30 s</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/gearbox-test-fixture.jpg" alt="Machined white HDPE casing clamped to the test table before the gears and cover were installed"><figcaption>The test rig with the machined casing, before the gears and cover went on</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/gearbox-test-lift.jpg" alt="Finished gearbox with its cover clamped to the table edge, lifting the weight on a string"><figcaption>The full test: gearbox, cover, pulley, and the 6.35 kg weight</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="lessons" aria-label="Reflection">
+      <div><p class="eyebrow">Reflection</p><h2>What I Would Change</h2></div>
+      <div class="case-copy">
+        <p class="summary">Five parts sounded simple, but each one needed more precision than I expected.</p>
+        <div class="outcomes"><h3>What I Learned</h3><ul>
+          <li><strong>Machine skills:</strong> my first time on the CNC mill and lathe; by the end I had also run a manual mill, a manual lathe, and a laser cutter.</li>
+          <li><strong>Simple isn’t free:</strong> the easiest gear pair capped the output at 0.437 in, which squeezed the shaft strength and left a pulley wall too thin to print well.</li>
+          <li><strong>Tolerances matter:</strong> D-flats, the pulley bore, and the casing holes all needed filing or a mallet to fit.</li>
+          <li><strong>Rated isn’t real:</strong> the motor gave less torque under load than its rating, so a 25.7% margin wasn’t enough.</li>
+        </ul></div>
+        <div class="outcomes"><h3>Future Considerations</h3><ul>
+          <li>Weigh gear ratio, torque, load, and speed together instead of starting from the simplest gear pair.</li>
+          <li>Leave a bigger torque margin and check it against a measured motor, not just its rating.</li>
+          <li>Build fit tolerances into the CAD models from the start.</li>
+          <li>Fasten the casing to the motor fixture properly instead of relying on locating pins alone.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="project-end shell"><div><p>Continue exploring</p><h2>See The Complete Project Collection.</h2></div><a class="button" href="../index.html#portfolio">Back to portfolio <span aria-hidden="true">↗</span></a></section>
+  </main>
+
+  <footer><div class="shell"><p>© 2026 Jinyu Fang</p><div><a href="mailto:jinyuf@bu.edu">Email</a><a href="https://linkedin.com/in/jinyu-fang" target="_blank" rel="noreferrer">LinkedIn</a></div></div></footer>
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

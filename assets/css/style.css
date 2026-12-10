@@ -140,3 +140,4 @@ footer{background:#080d0c;border-color:var(--line)}
 .case-grid[id]{scroll-margin-top:90px}
 /* Show whole videos in evidence grids (letterboxed), never cropped. */
 .evidence-item video{object-fit:contain;background:#000}
+.evidence-item{min-width:0}
