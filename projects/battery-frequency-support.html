@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A five-bus transmission network with a battery energy storage system, simulated in Typhoon HIL TyphoonSim and a MATLAB state-space model, to test whether a battery keeps frequency stable through blackouts, load spikes, frequency dips, and peak shaving. EC417 project by Jinyu Fang.">
+  <title>Battery Storage for Transmission Frequency Support | Jinyu Fang</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="project-body">
+  <header class="site-header project-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="../index.html#home"><span>JF</span> Jinyu Fang</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links"><a href="../index.html#home">Home</a><a href="../index.html#about">About Me</a><a href="../index.html#resume">Resume</a><a href="../index.html#portfolio">Portfolio</a></div>
+    </nav>
+  </header>
+
+  <main class="project-main">
+    <header class="project-hero shell">
+      <a class="back-link" href="../index.html#portfolio">← All projects</a>
+      <p class="eyebrow">Energy &amp; Sustainability · Power Systems</p>
+      <h1>Battery Storage for Transmission Frequency Support</h1>
+      <div class="project-meta"><span>Model Design &amp; Simulation Runner</span><span>EC417, Boston University · Team of four</span><span>Fall 2026</span></div>
+    </header>
+
+    <!-- The first image is the large hero image. -->
+    <section class="project-gallery shell" aria-label="Project figures">
+      <img src="../assets/images/bess-typhoon-network.jpg" alt="TyphoonSim schematic of the five-bus network: grid source, three variable loads, battery with AC-DC converter, GFM inverter, and five transmission lines">
+    </section>
+
+    <section class="case-grid shell">
+      <div><p class="eyebrow">Project overview</p><h2>Can A Battery Hold A Small Grid Together?</h2></div>
+      <div class="case-copy">
+        <p class="summary">We built a five-bus transmission network with a battery energy storage system (BESS) and simulated it through blackouts, load spikes, a frequency dip, and peak shaving to see whether the battery keeps the network stable.</p>
+        <p>Frequency support keeps a grid near its nominal frequency when generation is lost or load jumps suddenly, as in the 2025 blackout in Spain. Our course covered primary and secondary control, but not batteries. We asked whether adding a BESS to a small network helps balance out these disturbances.</p>
+        <p>We answered it two ways: a detailed, lossy model in Typhoon HIL’s TyphoonSim, and a simplified DC-approximation state-space model we derived by hand and solved in MATLAB. Comparing the two showed how much the simplified model can be trusted.</p>
+        <p>This page follows the project in order: <a class="inline-link" href="#network">the network</a>, <a class="inline-link" href="#model">the state-space model</a>, <a class="inline-link" href="#base">the base case</a>, <a class="inline-link" href="#blackout">blackouts</a>, <a class="inline-link" href="#frequency">the frequency event</a>, <a class="inline-link" href="#peak">peak shaving</a>, <a class="inline-link" href="#matlab">the MATLAB comparison</a>, and <a class="inline-link" href="#conclusions">conclusions</a>.</p>
+        <div class="outcomes"><h3>Key Work &amp; Outcomes</h3><ul>
+          <li>Built a five-bus transmission network in TyphoonSim with three loads, a grid source, a 200 MVA grid-forming (GFM) inverter, and a 200 MW battery.</li>
+          <li>Derived a 7-state model (x&#775; = A<sub>r</sub>x + B<sub>r</sub>u) using Kron reduction and solved it in MATLAB.</li>
+          <li>In a blackout, the battery held frequency at 50 Hz; without it, the GFM alone sagged to 48 Hz near its 200 MVA limit.</li>
+          <li>Showed that a 250 Ah battery runs out in about 2.35 s and trips at its 10% SOC cutoff, leaving the GFM to carry the load.</li>
+          <li>Designed an integral-only PID loop that capped grid import at 55 MW, with the battery covering 88–107 MW.</li>
+          <li>Found the lossless MATLAB model matched the TyphoonSim dynamics, with differences traced to line losses and effective droop.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="network" aria-label="The network">
+      <div><p class="eyebrow">The network</p><h2>Five Buses, Three Loads, One Battery</h2></div>
+      <div class="case-copy">
+        <p class="summary">Every line in the TyphoonSim model is a three-phase RLC PI section, so unlike the hand-derived model it includes line losses.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Bus</th><th scope="col">Contents</th></tr></thead><tbody>
+          <tr><td>1</td><td>Load 1 (45 MW)</td></tr>
+          <tr><td>2</td><td>Load 2 (72 MW) and the GFM inverter</td></tr>
+          <tr><td>3</td><td>Load 3 (54 MW)</td></tr>
+          <tr><td>4</td><td>Grid source (synchronous generator)</td></tr>
+          <tr><td>5</td><td>BESS behind a bidirectional AC-DC converter</td></tr>
+        </tbody></table></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Component</th><th scope="col">Parameters</th></tr></thead><tbody>
+          <tr><td>System</td><td>50 Hz, 100 MVA base</td></tr>
+          <tr><td>Loads 1–3</td><td>0.5 / 0.8 / 0.6 pu at 0.9 power factor: 45, 72, and 54 MW</td></tr>
+          <tr><td>GFM inverter</td><td>200 MVA, 5% P-f and Q-V droop, P<sub>ref</sub> = 30 MW, X = 0.1 pu, R = 0.01 pu</td></tr>
+          <tr><td>Transmission lines</td><td>20, 40, 60, 80, and 100 km</td></tr>
+          <tr><td>BESS</td><td>860 V DC, 5000 Ah, SOC limits 10–90%, 2% frequency droop, on a 200 MW converter</td></tr>
+          <tr><td>Solver</td><td>DAE with BDF integration, 5 s run, 1×10<sup>−5</sup> s initial and 1×10<sup>−4</sup> s maximum step</td></tr>
+        </tbody></table></div>
+        <div class="evidence-grid">
+          <figure class="evidence-item fit"><img src="../assets/images/bess-typhoon-network-pid.png" alt="TyphoonSim schematic of the same network with a PID controller feeding the battery's power reference"><figcaption>The same network with the peak-shaving PID loop</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="model" aria-label="State-space model">
+      <div><p class="eyebrow">Governing equations</p><h2>A Reduced State-Space Model</h2></div>
+      <div class="case-copy">
+        <p class="summary">Alongside the simulation, we derived a DC power-flow model of the same network to see whether a lossless approximation captures the same behavior.</p>
+        <p>Buses 1 and 3 hold only loads, so their power-flow equations are purely algebraic. We removed them with Kron reduction, leaving a 3×3 reduced susceptance matrix B<sub>red</sub> that links the three buses with sources. The battery was modeled as a second GFM inverter, since it reaches the grid through one.</p>
+        <p><strong>x&#775;<sub>r</sub> = A<sub>r</sub>x<sub>r</sub> + B<sub>r</sub>u</strong></p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Vector</th><th scope="col">Contents</th></tr></thead><tbody>
+          <tr><td>States x<sub>r</sub></td><td>Bus angles θ<sub>2</sub>, θ<sub>5</sub> (relative to bus 4); frequency deviations Δω<sub>2</sub>, Δω<sub>4</sub>, Δω<sub>5</sub>; generator power P<sub>m,4</sub>; battery state of charge SoC<sub>5</sub></td></tr>
+          <tr><td>Inputs u</td><td>Load powers P<sub>l,1</sub>, P<sub>l,2</sub>, P<sub>l,3</sub>; GFM and BESS power references; generator reference P<sub>m,4</sub></td></tr>
+        </tbody></table></div>
+        <p>Each inverter’s damping comes from its droop setting, D = (S<sub>rated</sub>/S<sub>base</sub>) / (droop · ω<sub>0</sub>), and its inertia from a low-pass filter on that droop. The battery’s SOC falls with its output power divided by its stored energy, 4.3 MWh for the 5000 Ah pack. The MATLAB script integrates each case piece by piece between load events with <code>ode45</code>, and stops the battery when SOC reaches its cutoff.</p>
+        <p><a class="inline-link" href="../assets/code/bess_simulation.m" download>Download the MATLAB script (bess_simulation.m)</a></p>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="base" aria-label="Base case">
+      <div><p class="eyebrow">Base case &amp; load spike</p><h2>The Grid Carries The Load</h2></div>
+      <div class="case-copy">
+        <p class="summary">With the grid connected, the grid supplies most of the power, the GFM holds a steady 30 MW, and the battery only adds short damping pulses.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Response</th></tr></thead><tbody>
+          <tr><td>0.7 s</td><td>Loads switch on (171 MW)</td><td>Grid 141 MW, GFM 30 MW, battery 0 MW</td></tr>
+          <tr><td>2.0 s</td><td>Grid switching event</td><td>Brief 6 MW battery pulse, then back to 0</td></tr>
+          <tr><td>3.5 s</td><td>Load 2 steps up 18 MW (189 MW total)</td><td>Grid ramps to 159 MW; brief 7 MW battery pulse</td></tr>
+        </tbody></table></div>
+        <div class="evidence-grid">
+          <figure class="evidence-item fit"><img src="../assets/images/bess-base-case.jpg" alt="TyphoonSim scope plots of the base case: grid power, battery power, load power, GFM power, grid voltage, and frequency"><figcaption>Base case in TyphoonSim</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="blackout" aria-label="Blackout cases">
+      <div><p class="eyebrow">Case 1: Blackout</p><h2>Losing The Grid At 2 Seconds</h2></div>
+      <div class="case-copy">
+        <p class="summary">We opened the grid connection at 2.0 s and compared three cases: a full battery, no battery, and a battery with one-twentieth the capacity.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Case</th><th scope="col">Battery</th><th scope="col">GFM</th><th scope="col">Frequency</th></tr></thead><tbody>
+          <tr><td>1a: Blackout with BESS (5000 Ah)</td><td>119 MW, then 135 MW</td><td>54 MW, then 57 MW</td><td>Held at 50 Hz</td></tr>
+          <tr><td>1b: Blackout, no BESS</td><td>—</td><td>171 MW, then 189 MW, near its 200 MVA limit</td><td>Dropped to 48 Hz, with ripple</td></tr>
+          <tr><td>1c: Blackout, 250 Ah BESS</td><td>Discharged from 50% SOC; tripped at 10% at about 4.35 s</td><td>Forced to pick up the full load</td><td>Dropped to 48 Hz after the trip</td></tr>
+        </tbody></table></div>
+        <p>With a full battery, the GFM kept about 145 MW of headroom and the high-frequency ripple seen in case 1b disappeared. The small battery shows the other side: once its SOC reaches the cutoff, the GFM takes a sharp swing to about 195 MW and the network behaves as if the battery had never been there.</p>
+        <div class="evidence-grid">
+          <figure class="evidence-item fit"><img src="../assets/images/bess-blackout-with-bess.jpg" alt="TyphoonSim scope plots of a blackout at 2 s: grid power drops to zero, the battery picks up 119 MW then 135 MW, and frequency stays at 50 Hz"><figcaption>Case 1a: blackout with the full battery</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/bess-blackout-no-bess.jpg" alt="TyphoonSim scope plots of a blackout without a battery: the GFM carries all the load and frequency drops to about 48 Hz"><figcaption>Case 1b: blackout with no battery</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/bess-blackout-250ah.jpg" alt="TyphoonSim scope plots of a blackout with a 250 Ah battery: state of charge falls to 10% and the battery trips near 4.35 s"><figcaption>Case 1c: the 250 Ah battery runs out near 4.35 s</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="frequency" aria-label="Frequency event">
+      <div><p class="eyebrow">Case 3: Frequency event</p><h2>A 0.5 Hz Dip Plus A Load Step</h2></div>
+      <div class="case-copy">
+        <p class="summary">When grid frequency dipped to 49.5 Hz at the same moment Load 2 stepped up, the battery acted as a fast primary frequency reserve.</p>
+        <p>At 3.5 s the battery discharged 213 MW and the GFM increased its absorption from 30 to 70 MW. Because the battery’s output exceeded local demand, grid power swung from importing 146 MW to exporting about 89 MW, while bus voltage stayed steady. When grid frequency recovered at 4.9 s, the battery ramped back to 0 MW and the grid returned to importing about 120 MW.</p>
+        <div class="evidence-grid">
+          <figure class="evidence-item fit"><img src="../assets/images/bess-frequency-event.jpg" alt="TyphoonSim scope plots of a 0.5 Hz grid frequency dip at 3.5 s: battery output jumps to 213 MW and grid power reverses to export"><figcaption>Case 3: the battery responds to a 0.5 Hz under-frequency dip</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="peak" aria-label="Peak shaving">
+      <div><p class="eyebrow">Case 4: Peak shaving</p><h2>Capping Grid Import At 55 MW</h2></div>
+      <div class="case-copy">
+        <p class="summary">A control loop between the grid meter and the battery limited how much power the network draws from the grid.</p>
+        <p>The loop compares grid import with a 55 MW limit and feeds the error to an integral-only PID controller (k<sub>i</sub> = 2.5×10<sup>−5</sup>, output 0 to 1 pu with anti-windup). Its output is the battery’s power reference, so the battery only discharges, and only when import goes above the cap.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Period</th><th scope="col">Grid</th><th scope="col">BESS</th><th scope="col">GFM</th></tr></thead><tbody>
+          <tr><td>Before 2.0 s</td><td>145 MW</td><td>0 MW</td><td>30 MW</td></tr>
+          <tr><td>Settled by 2.5 s</td><td>55 MW</td><td>88 MW</td><td>30 MW</td></tr>
+          <tr><td>After the 3.5 s load step</td><td>Overshoot to 68 MW, back to 55 MW</td><td>107 MW</td><td>30 MW</td></tr>
+        </tbody></table></div>
+        <p>The cap held, but only for a limited time. The 5000 Ah battery stores 4.3 MWh, enough to sustain this output for about 116 s between its 90% and 10% SOC limits, so peak shaving needs a battery that starts near full charge.</p>
+        <div class="evidence-grid">
+          <figure class="evidence-item fit"><img src="../assets/images/bess-peak-shaving.png" alt="TyphoonSim scope plots of peak shaving: grid import settles at 55 MW while the battery supplies 88 MW, rising to 107 MW after the load step"><figcaption>Case 4: grid import held at 55 MW by the PID loop</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="matlab" aria-label="MATLAB comparison">
+      <div><p class="eyebrow">Model comparison</p><h2>MATLAB Against TyphoonSim</h2></div>
+      <div class="case-copy">
+        <p class="summary">The lossless state-space model reproduced the same dynamics as the detailed simulation, with differences that point back to line losses.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Blackout with BESS</th><th scope="col">TyphoonSim (lossy)</th><th scope="col">MATLAB (lossless)</th></tr></thead><tbody>
+          <tr><td>BESS output after the load step</td><td>135 MW</td><td>114 MW</td></tr>
+          <tr><td>GFM output after the load step</td><td>57 MW</td><td>75 MW</td></tr>
+          <tr><td>Steady-state frequency</td><td>50 Hz</td><td>49.43 Hz</td></tr>
+          <tr><td>Frequency without BESS</td><td>About 48 Hz</td><td>48.01 Hz</td></tr>
+        </tbody></table></div>
+        <p>Both models agree that the battery greatly reduces the frequency drop in a blackout. The battery’s effective droop came out near 1% in TyphoonSim against the 2% set in MATLAB. That small difference has a large effect on how power is shared, most visibly in the frequency-event and peak-shaving cases.</p>
+        <div class="evidence-grid">
+          <figure class="evidence-item fit"><img src="../assets/images/bess-matlab-a.png" alt="MATLAB plots of bus angles, frequency, power, and state of charge for the base case"><figcaption>MATLAB: base case</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/bess-matlab-b.png" alt="MATLAB plots for a blackout with battery: frequency settles at 49.43 Hz, battery supplies 114 MW"><figcaption>MATLAB: blackout with BESS</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/bess-matlab-c.png" alt="MATLAB plots for a blackout without battery: frequency drops to 48.01 Hz"><figcaption>MATLAB: blackout without BESS</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/bess-matlab-d.png" alt="MATLAB plots for the 0.5 Hz frequency event"><figcaption>MATLAB: frequency event</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/bess-matlab-e.png" alt="MATLAB plots for peak shaving with a 55 MW grid import cap"><figcaption>MATLAB: peak shaving</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-grid shell" id="conclusions" aria-label="Conclusions">
+      <div><p class="eyebrow">Conclusions</p><h2>A Properly Sized Battery Stabilizes The Network</h2></div>
+      <div class="case-copy">
+        <p class="summary">Adding a battery helped in every disturbance we tested, as long as it had enough stored energy.</p>
+        <div class="outcomes"><h3>What We Found</h3><ul>
+          <li><strong>Load spikes:</strong> the battery adds fast transient damping while the grid ramps up.</li>
+          <li><strong>Blackouts:</strong> sharing the load with the GFM kept frequency at 50 Hz instead of 48 Hz and kept the GFM well away from its 200 MVA limit.</li>
+          <li><strong>Frequency dips:</strong> the battery acts as a fast primary reserve and returns to idle once frequency recovers.</li>
+          <li><strong>Sizing matters:</strong> an undersized battery trips at its SOC cutoff and support disappears suddenly; even the full battery can peak-shave for only about 2 minutes.</li>
+          <li><strong>Simple models work:</strong> a lossless DC model captured the same dynamics as the lossy simulation, which makes it a useful first check.</li>
+        </ul></div>
+        <div class="outcomes"><h3>Future Considerations</h3><ul>
+          <li>Add transmission line limits to the simulations, the optional extension we did not get to.</li>
+          <li>Include line losses in the state-space model to close the gap in power sharing and effective droop.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="project-end shell"><div><p>Continue exploring</p><h2>See The Complete Project Collection.</h2></div><a class="button" href="../index.html#portfolio">Back to portfolio <span aria-hidden="true">↗</span></a></section>
+  </main>
+
+  <footer><div class="shell"><p>© 2026 Jinyu Fang</p><div><a href="mailto:jinyuf@bu.edu">Email</a><a href="https://linkedin.com/in/jinyu-fang" target="_blank" rel="noreferrer">LinkedIn</a></div></div></footer>
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>
