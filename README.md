@@ -16,3 +16,16 @@ Project images live in `assets/images/`. After adding or replacing an image, upd
 All pages share `assets/css/style.css`, so editing an individual project will not change the common visual design.
 
 To add a new project, copy `projects/_template.html`, rename it, replace the placeholder content, and add a matching card link to `index.html`.
+
+## Editing the homepage
+
+Everything is in `index.html`:
+
+- Status pill: the line under the `STATUS PILL` comment in the hero.
+- News and Presentations & writing: copy an `<li>` line, newest first.
+- Research skill tags: add or remove `class="research-skill"` on a skill. The tag's text and colour are under "Research skill marker" in `style.css`.
+- Text in [square brackets] is a placeholder to fill in.
+
+The two Research pages are `projects/battery-electrodes.html` and `projects/composting-carbon.html`.
+
+To preview locally, run `python -m http.server 8765` in this folder and open http://localhost:8765.
