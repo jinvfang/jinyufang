@@ -161,4 +161,4 @@ footer{background:#080d0c;border-color:var(--line)}
 /* Let wide tables and code scroll inside their column on phones. */
 .case-grid>*{min-width:0}
 @media(max-width:850px){.focus-grid-three,.updates-grid{grid-template-columns:1fr}.updates-grid{gap:50px}.detail-row{gap:16px}footer .shell{gap:16px}}
-@media(max-width:520px){.hero h1{font-size:34px}.hero-actions .button{width:100%}footer .shell{flex-direction:column}footer a:first-child{margin-left:0}}
+@media(max-width:520px){.hero h1{font-size:34px}.activity-list .date{display:block;margin:2px 0 0}.activity-list .date+br{display:none}.hero-actions .button{width:100%}footer .shell{flex-direction:column}footer a:first-child{margin-left:0}}
