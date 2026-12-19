@@ -23,7 +23,7 @@ Everything is in `index.html`:
 
 - Status pill: the line under the `STATUS PILL` comment in the hero.
 - News and Presentations & writing: copy an `<li>` line, newest first.
-- Research skill tags: add or remove `class="research-skill"` on a skill. The tag's text and colour are under "Research skill marker" in `style.css`.
+- Other engineering projects: copy an `<li>` line in the `engineering` section.
 - Text in [square brackets] is a placeholder to fill in.
 
 The two Research pages are `projects/battery-electrodes.html` and `projects/composting-carbon.html`.
