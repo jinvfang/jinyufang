@@ -158,6 +158,8 @@ footer{background:#080d0c;border-color:var(--line)}
 @media(max-width:850px){.nav-links a:last-child{margin-right:0}}
 .contact-block>p:not(.eyebrow){max-width:680px;margin:24px 0 0;color:var(--muted);font-size:18px}.contact-block h2{max-width:820px}
 .detail-row{padding-block:34px}.detail-row+.detail-row{border-top:1px solid var(--line)}.project-gallery+.detail-row{margin-top:48px}.detail-row .case-copy>:first-child{margin-top:0}.detail-row .outcomes ul{margin-top:0}.detail-row .outcomes li:first-child{padding-top:0}.detail-row .outcomes li:first-child:before{top:0}.detail-row+.project-end{margin-top:40px}
+/* Wide diagrams: one per row at their natural shape. */
+.evidence-wide{grid-template-columns:1fr;margin-top:28px}.evidence-wide .evidence-item img{aspect-ratio:auto}
 /* Let wide tables and code scroll inside their column on phones. */
 .case-grid>*{min-width:0}
 @media(max-width:850px){.focus-grid-three,.updates-grid{grid-template-columns:1fr}.updates-grid{gap:50px}.detail-row{gap:16px}footer .shell{gap:16px}}
