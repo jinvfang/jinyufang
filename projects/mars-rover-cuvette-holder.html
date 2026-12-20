@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rack-and-pinion cuvette holder designed and 3D printed by Jinyu Fang as an onboarding project for the BU Mars Rover Club life detection team.">
-  <title>Life Detection Pinion System | Jinyu Fang</title>
+  <meta name="description" content="Life detection work by Jinyu Fang for the BU Mars Rover Club: UV-Vis soil assays, organic-carbon procedures, and a 3D-printed cuvette holder.">
+  <title>Life Detection for the Mars Rover | Jinyu Fang</title>
   <link rel="icon" href="../favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -13,17 +13,17 @@
     <nav class="nav shell" aria-label="Primary navigation">
       <a class="brand" href="../index.html#home"><span>JF</span> Jinyu Fang</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <div class="nav-links" id="nav-links"><a href="../index.html#home">Home</a><a href="../index.html#about">About Me</a><a href="../index.html#resume">Resume</a><a href="../index.html#portfolio">Portfolio</a></div>
+      <div class="nav-links" id="nav-links"><a href="../index.html#about">About</a><a href="../index.html#research">Research</a><a href="../index.html#cv">CV</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></div>
     </nav>
   </header>
 
   <main class="project-main">
     <!-- EDIT PROJECT HEADER -->
     <header class="project-hero shell">
-      <a class="back-link" href="../index.html#portfolio">← All projects</a>
-      <p class="eyebrow">Design &amp; Fabrication</p>
-      <h1>Life Detection Pinion System</h1>
-      <div class="project-meta"><span>Life Detection Member</span><span>BU Mars Rover Club · Onboarding project</span><span>Sep 2026</span></div>
+      <a class="back-link" href="../index.html#projects">← All Projects</a>
+      <p class="eyebrow">Chemistry &amp; Design</p>
+      <h1>Life Detection for the Mars Rover</h1>
+      <div class="project-meta"><span>Life Detection Member</span><span>BU Mars Rover Club</span><span>Oct 2024 — Present</span></div>
     </header>
 
     <!-- ADD, REMOVE, OR REPLACE IMAGES. The first image is the large hero image. -->
@@ -31,27 +31,36 @@
       <img src="../assets/images/mars-rover-onboarding-assembly.png" alt="Fusion 360 assembly of a servo-driven rack-and-pinion cuvette holder under a funnel">
     </section>
 
-    <!-- EDIT PROJECT DESCRIPTION AND OUTCOMES -->
-    <section class="case-grid shell">
-      <div><p class="eyebrow">Project overview</p><h2>A Servo-Driven Stage For Sample Cuvettes.</h2></div>
-      <div class="case-copy">
-        <p class="summary">For my onboarding project on the Mars Rover life detection team, I designed and 3D printed a holder that moves sample cuvettes into position under a funnel.</p>
-        <p>A servo turns a pinion gear that drives a straight rack. The rack carries a four-slot cuvette holder, so one servo can slide each cuvette in turn beneath the funnel mounted on the support arm above. I modeled each part in Fusion 360, brought them together in a single assembly, and used Fusion joints to simulate the motion and confirm that every cuvette lines up under the funnel. I then 3D printed the parts.</p>
-        <div class="outcomes"><h3>Key Work &amp; Outcomes</h3><ul><li>Modeled a full Fusion 360 assembly: funnel, support arm, servo, pinion gear, rack, and cuvette holder.</li><li>Used a rack and pinion to turn the servo’s rotation into straight-line travel for four cuvette slots.</li><li>Simulated the mechanism with Fusion joints to confirm that each of the four cuvettes moves under the funnel.</li><li>Sized the holder around a standard cuvette, modeled as its own part, then 3D printed the design.</li></ul></div>
-      </div>
-    </section>
+    <!-- EDIT PROJECT DESCRIPTION -->
+    <section class="case-grid detail-row shell"><h2>Goal</h2><div class="case-copy"><p>The life detection team looks for chemical signs of life in soil. I write the lab procedures that test for those signs, and I design hardware that helps handle the samples.</p></div></section>
 
-    <section class="case-grid shell" aria-label="Design"><div><p class="eyebrow">Design</p><h2>The Parts Of The Assembly</h2></div><div class="case-copy"><p class="summary">Each component was modeled on its own, then mated into the final assembly.</p><div class="evidence-grid">
+    <section class="case-grid detail-row shell"><h2>Soil Assays</h2><div class="case-copy"><p>I wrote three assay procedures. Each one turns a sign of life into a color change that a UV-Vis spectrophotometer can measure.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Assay</th><th scope="col">What it detects</th><th scope="col">Color change</th><th scope="col">Read at</th><th scope="col">Status</th></tr></thead><tbody>
+        <tr><td>TMB</td><td>Peroxidase enzymes, made by bacteria, fungi, and plants</td><td>Colorless to blue, then yellow in acid</td><td>450&nbsp;nm</td><td>Run on common soil</td></tr>
+        <tr><td>TMPD</td><td>Cytochrome c oxidase, used by cells that breathe oxygen</td><td>Colorless to blue-purple</td><td>610&nbsp;nm</td><td>Run on common soil</td></tr>
+        <tr><td>DNS</td><td>Reducing sugars, such as glucose</td><td>To orange-red</td><td>540&nbsp;nm</td><td>Written, not yet run</td></tr>
+      </tbody></table></div>
+      <div class="evidence-grid evidence-wide">
+        <figure class="evidence-item fit"><img src="../assets/images/mars-rover-tmb-reaction.png" alt="TMB and hydrogen peroxide react with peroxidase to form a blue complex at 652 nm, then sulfuric acid turns it into a yellow diimine at 450 nm, with schematic absorbance curves for both"><figcaption>TMB: peroxidase turns it blue, then acid turns it yellow. Curves are schematic, not measured data.</figcaption></figure>
+        <figure class="evidence-item fit"><img src="../assets/images/mars-rover-tmpd-reaction.png" alt="Cytochrome c oxidase and oxygen oxidize colorless TMPD to blue-purple Wurster's blue, with a schematic absorbance curve peaking near 565 and 610 nm"><figcaption>TMPD: cytochrome c oxidase turns it into Wurster’s blue. Curves are schematic, not measured data.</figcaption></figure>
+        <figure class="evidence-item fit"><img src="../assets/images/mars-rover-dns-reaction.png" alt="Chemical structures showing yellow 3,5-dinitrosalicylic acid reduced to orange-red 3-amino-5-nitrosalicylic acid"><figcaption>DNS: reducing sugars turn the yellow reagent orange-red.</figcaption></figure>
+      </div></div></section>
+
+    <section class="case-grid detail-row shell"><h2>Telling Life From Minerals</h2><div class="case-copy"><p>Iron and manganese minerals in soil can change the color of TMB and TMPD with no life present. To avoid a false positive, both procedures compare each sample with the same soil after autoclaving, which destroys enzymes but leaves the minerals. Only color above that heat-killed control counts as biological.</p><p>The TMB procedure also runs each sample with and without hydrogen peroxide, because peroxidases need it and manganese oxides do not.</p></div></section>
+
+    <section class="case-grid detail-row shell"><h2>Organic Carbon</h2><div class="case-copy"><p>I researched total organic carbon methods and designed procedures for measuring organic carbon in soil. I also tested pipette, agitation, and reaction configurations for Organisense, which analyzes organic carbon in soil.</p></div></section>
+
+    <section class="case-grid detail-row shell"><h2>Cuvette Holder</h2><div class="case-copy"><p>For my onboarding project in September 2026, I designed and 3D printed a holder that moves sample cuvettes into position under a funnel. A servo turns a pinion gear that drives a straight rack, so one motor lines up each of four cuvettes in turn.</p><p>I modeled each part in Fusion 360 and simulated the motion to confirm that every cuvette lands under the funnel before printing.</p><div class="evidence-grid">
       <figure class="evidence-item fit"><img src="../assets/images/mars-rover-onboarding-exploded.png" alt="Exploded view of the funnel, pinion gear, rack, cuvette holder, and servo"><figcaption>Exploded view: funnel, pinion, rack, cuvette holder, and servo</figcaption></figure>
       <figure class="evidence-item fit"><img src="../assets/images/mars-rover-onboarding-funnel.png" alt="CAD model of the funnel"><figcaption>Funnel that sits above the cuvettes</figcaption></figure>
       <figure class="evidence-item fit"><img src="../assets/images/mars-rover-onboarding-servo.png" alt="CAD model of the servo motor"><figcaption>Servo motor that drives the pinion</figcaption></figure>
       <figure class="evidence-item fit"><img src="../assets/images/mars-rover-onboarding-cuvette.png" alt="Wireframe CAD model of a cuvette"><figcaption>Cuvette model used to size the holder slots</figcaption></figure>
     </div></div></section>
 
-    <section class="project-end shell"><div><p>Continue exploring</p><h2>See The Complete Project Collection.</h2></div><a class="button" href="../index.html#portfolio">Back to portfolio <span aria-hidden="true">↗</span></a></section>
+    <section class="project-end shell"><div><p>Continue Exploring</p><h2>See The Complete Project Collection.</h2></div><a class="button" href="../index.html#projects">Back to Projects <span aria-hidden="true">↗</span></a></section>
   </main>
 
-  <footer><div class="shell"><p>© 2026 Jinyu Fang</p><div><a href="mailto:jinyuf@bu.edu">Email</a><a href="https://linkedin.com/in/jinyu-fang" target="_blank" rel="noreferrer">LinkedIn</a></div></div></footer>
+  <footer><div class="shell"><p>© 2026 Jinyu Fang · Boston University · Last updated Dec 2026</p><div><a href="mailto:jinvfang@gmail.com">Email</a><a href="https://linkedin.com/in/jinyu-fang" target="_blank" rel="noreferrer">LinkedIn</a></div></div></footer>
   <script src="../assets/js/script.js"></script>
 </body>
 </html>

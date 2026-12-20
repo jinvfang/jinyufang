@@ -13,14 +13,14 @@
     <nav class="nav shell" aria-label="Primary navigation">
       <a class="brand" href="../index.html#home"><span>JF</span> Jinyu Fang</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <div class="nav-links" id="nav-links"><a href="../index.html#home">Home</a><a href="../index.html#about">About Me</a><a href="../index.html#resume">Resume</a><a href="../index.html#portfolio">Portfolio</a></div>
+      <div class="nav-links" id="nav-links"><a href="../index.html#about">About</a><a href="../index.html#research">Research</a><a href="../index.html#cv">CV</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></div>
     </nav>
   </header>
 
   <main class="project-main">
     <!-- EDIT PROJECT HEADER -->
     <header class="project-hero shell">
-      <a class="back-link" href="../index.html#portfolio">← All projects</a>
+      <a class="back-link" href="../index.html#projects">← All Projects</a>
       <p class="eyebrow">Design &amp; Fabrication</p>
       <h1>Closed Loop Control</h1>
       <div class="project-meta"><span>Electromechanical Designer</span><span>Electromechanical Design, Boston University · Team project</span><span>Nov 2026 — Dec 2026</span></div>
@@ -81,7 +81,7 @@
           <tr><td>Counterweight</td><td>Copper cylinder, 1.5 in diameter × 1.75 in tall, 0.451 kg, mounted beside the bar to balance the cart</td></tr>
           <tr><td>Payload</td><td>1 × 1 × 12 in 80/20 1010 aluminum bar, standing free</td></tr>
         </tbody></table></div>
-        <h3>Layout sketches</h3>
+        <h3>Layout Sketches</h3>
         <p>These sketch-style drawings, made from the SolidWorks model, show how the cart is laid out: the plywood platform on two axles and four wheels, the motor underneath between the axles, the Arduino and motor driver on top, and the bar standing at one corner with the copper counterweight beside it.</p>
         <div class="evidence-grid">
           <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-top.png" alt="Top-view sketch of the cart: platform, wheels, Arduino, motor driver, copper counterweight, and the bar’s footprint"><figcaption>Top view: platform and wheels, Arduino, motor driver, counterweight, and the bar’s footprint</figcaption></figure>
@@ -89,7 +89,7 @@
           <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-front.png" alt="Side sketch of the cart showing the wheels, motor, counterweight, and the bar standing"><figcaption>Side view: wheels, motor below the platform, counterweight, and the bar</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-sketch-right.png" alt="Second angled sketch of the cart from the other side"><figcaption>Angled view from the other side</figcaption></figure>
         </div>
-        <h3>CAD model</h3>
+        <h3>CAD Model</h3>
         <div class="evidence-grid">
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-car-trimetric.png" alt="SolidWorks model of the cart carrying the upright bar"><figcaption>Full cart assembly with the bar</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-car-front.png" alt="Side view of the cart model with the bar standing on it"><figcaption>Side view: the bar standing on the platform</figcaption></figure>
@@ -111,7 +111,7 @@
       <div class="case-copy">
         <p class="summary">A multibody model in SolidWorks Motion checked the tipping limit from Stage 1 and set the wheel size and speed profile for the fastest safe run.</p>
 
-        <h3>Stage 2: The assembly</h3>
+        <h3>Stage 2: The Assembly</h3>
         <p>The model is kept as simple as possible: a 10 ft (3,048 mm) floor, a 4 × 8 in cart, four wheels, and the 1 × 1 × 12 in bar. As the assignment requires, no contact forces are used. The bar is held on the cart by three coincident mates instead.</p>
         <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Part or mate</th><th scope="col">In the model</th></tr></thead><tbody>
           <tr><td>Floor</td><td>10 ft long, the full trial distance</td></tr>
@@ -122,10 +122,10 @@
           <tr><td>Gravity</td><td>Applied in both motion studies</td></tr>
         </tbody></table></div>
 
-        <h3>Stage 3: Linear motor at the tipping acceleration</h3>
+        <h3>Stage 3: Linear Motor at the Tipping Acceleration</h3>
         <p>Motion Study 1 drives the cart with a linear motor to find the acceleration at which the bar starts to tip. The simulation put the tipping point at <strong>2.68 ft/s²</strong>, the same value as the Stage 1 theory, so the model needed no correction. The run shown here holds an acceleration just below the limit, 0.8128 m/s² (2.67 ft/s²), for the full 6 s, so the cart runs off the end of the 10 ft floor in the animation.</p>
 
-        <h3>Stage 4: Rotary motor and wheels</h3>
+        <h3>Stage 4: Rotary Motor and Wheels</h3>
         <p>Motion Study 2 replaces the linear motor with a rotary motor driving the wheels at the motor’s top speed of 240 rpm (25.13 rad/s), coupled to the cart’s travel through the 4.0 in rack and pinion. <strong>Record time: in this motion study the cart crosses the 10 ft floor in about 2.8 s.</strong></p>
         <div class="evidence-grid">
           <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-motion-study-1.mp4"></video><figcaption>Motion Study 1: linear motor at 0.8128 m/s² (2.67 ft/s²), just below the 2.68 ft/s² tipping point</figcaption></figure>
@@ -133,7 +133,7 @@
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-sim-iso.png" alt="SolidWorks motion model of the cart and bar on a 10 ft floor"><figcaption>The motion model: 10 ft floor, cart, wheels, and bar</figcaption></figure>
         </div>
 
-        <h3>Stage 5: The fastest 10 ft-and-back profile</h3>
+        <h3>Stage 5: The Fastest 10 ft-and-Back Profile</h3>
         <p>The fastest stop-to-stop move accelerates at the limit for as long as possible, then brakes at the limit. With a<sub>tip</sub> = 2.68 ft/s² and no speed limit, each 10 ft leg is a triangle: speed up for half the distance, slow down for the other half.</p>
         <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Result</th><th scope="col">Value</th></tr></thead><tbody>
           <tr><td>Peak speed for the ideal triangle profile</td><td>5.18 ft/s</td></tr>
@@ -226,7 +226,7 @@ float u = KFF * cmdRPM + KP * (cmdRPM - measRPM);</code></pre>
           <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-run-side.mp4"></video><figcaption>Tuned run, seen from the side: the bar stays upright</figcaption></figure>
           <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-run-success.mp4"></video><figcaption>A full out-and-back run with the bar standing</figcaption></figure>
         </div>
-        <h3>Final trials</h3>
+        <h3>Final Trials</h3>
         <p>Every team had to pass a 10 ft test and then a competition distance between 5 and 10 ft announced on the day. On trial day the firmware only needs one change, the one-way distance, before uploading. In all three trials the cart drove out, came back to its starting mark, and finished with the bar still standing.</p>
         <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Cycle time (10 ft and back)</th><th scope="col">Acceleration used</th><th scope="col">Time</th></tr></thead><tbody>
           <tr><td>Fastest possible with our wheels (Stage 5)</td><td>100% of a<sub>tip</sub></td><td>7.90 s</td></tr>
@@ -242,10 +242,10 @@ float u = KFF * cmdRPM + KP * (cmdRPM - measRPM);</code></pre>
       </div>
     </section>
 
-    <section class="project-end shell"><div><p>Continue exploring</p><h2>See The Complete Project Collection.</h2></div><a class="button" href="../index.html#portfolio">Back to portfolio <span aria-hidden="true">↗</span></a></section>
+    <section class="project-end shell"><div><p>Continue Exploring</p><h2>See The Complete Project Collection.</h2></div><a class="button" href="../index.html#projects">Back to Projects <span aria-hidden="true">↗</span></a></section>
   </main>
 
-  <footer><div class="shell"><p>© 2026 Jinyu Fang</p><div><a href="mailto:jinyuf@bu.edu">Email</a><a href="https://linkedin.com/in/jinyu-fang" target="_blank" rel="noreferrer">LinkedIn</a></div></div></footer>
+  <footer><div class="shell"><p>© 2026 Jinyu Fang · Boston University · Last updated Dec 2026</p><div><a href="mailto:jinvfang@gmail.com">Email</a><a href="https://linkedin.com/in/jinyu-fang" target="_blank" rel="noreferrer">LinkedIn</a></div></div></footer>
   <script src="../assets/js/script.js"></script>
 </body>
 </html>
