@@ -251,15 +251,11 @@ float ramp(float current, float target, float dt) {
     <section class="case-grid shell" id="learning-plotter" aria-label="Learning exercise: in-class plotter">
       <div><p class="eyebrow">Learning Exercise · Sep 2026</p><h2>In-Class Plotter</h2></div>
       <div class="case-copy">
-        <p class="summary">In class, we stacked two lead-screw stages at right angles into an X–Y plotter that draws shapes with a marker from G-code.</p>
-        <p>The exercise taught us to get one axis moving accurately and then coordinate two, using the same NEMA 17 motors, MKS Base board, and Marlin firmware that later drove this game. The circle took three lines of G-code: lower the marker, draw a 25 mm-radius arc with <code>G02</code>, and lift the marker.</p>
-        <pre class="code-block"><code>g1 e25 f250              ; lower the marker
-g02 x0 y25 i25 j0 f1000  ; clockwise arc, 25 mm radius
-g1 e0 f250               ; lift the marker</code></pre>
-        <div class="outcomes"><h3>What I Learned</h3><ul><li>Stacked two linear stages at right angles to make an X–Y plotter.</li><li>Drove both axes from an MKS Base board using G-code.</li><li>Drew a square and a circle with a marker as motion tests.</li></ul></div>
+        <p class="summary">We stacked two lead-screw stages into an X–Y plotter that drew a square and a circle from G-code.</p>
+        <p>This was our first time making two stepper axes move together. It used the same NEMA 17 motors, MKS Base board, and Marlin firmware as the fishing game, so we learned the electronics before designing the gantry.</p>
+        <div class="outcomes"><h3>What It Taught Us for the Game</h3><ul><li>How to calibrate an axis in firmware (400 steps/mm for an 8 mm lead screw) so commanded moves match real travel.</li><li>How G-code coordinates two axes, including arcs with <code>G02</code>.</li><li>That lead screws are accurate but slow, which is why the game switched to timing belts on 80/20 extrusion.</li></ul></div>
         <div class="evidence-grid">
-          <figure class="evidence-item"><img src="../assets/images/plotter-setup.jpg" alt="The two-axis plotter with a red marker in its holder over the paper"><figcaption>The plotter: one lead-screw stage stacked on the other, with the marker holder</figcaption></figure>
-          <figure class="evidence-item"><img src="../assets/images/plotter-drawings.jpg" alt="Paper with a red square and circle drawn by the plotter"><figcaption>The square and circle the plotter drew</figcaption></figure>
+          <figure class="evidence-item"><img src="../assets/images/plotter-setup.jpg" alt="The two-axis plotter with a red marker in its holder over the paper"><figcaption>The plotter: one lead-screw stage stacked on the other</figcaption></figure>
           <figure class="evidence-item"><video controls preload="metadata" src="../assets/videos/redcircle.mp4"></video><figcaption>Drawing a circle from G-code</figcaption></figure>
         </div>
       </div>

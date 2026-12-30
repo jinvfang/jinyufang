@@ -246,15 +246,12 @@ float u = KFF * cmdRPM + KP * (cmdRPM - measRPM);</code></pre>
     <section class="case-grid shell" id="learning-four-bar" aria-label="Learning exercise: four-bar mechanism">
       <div><p class="eyebrow">Learning Exercise · Oct–Nov 2026</p><h2>Four-Bar Mechanism Motion Analysis</h2></div>
       <div class="case-copy">
-        <p class="summary">Before simulating the cart, I practiced SolidWorks Motion on a steel crank-rocker, finding the torque, bearing forces, and power a motor needs to drive it.</p>
-        <p>With a hinge at every joint, the solver found 9 redundant constraints. Changing the extension–rocker joint to a concentric mate and the rocker–bearing joint to a spherical joint left exactly one degree of freedom, driven by the crank motor.</p>
-        <div class="outcomes"><h3>What I Learned</h3><ul><li>Reduced the mechanism from 9 redundant constraints to exactly 1 degree of freedom by choosing the right joint types.</li><li>Found a maximum motor torque of 0.641 N·m at a crank angle of 324°, at 20 rpm.</li><li>Found maximum vertical bearing forces of 13.05 N and 9.91 N, which average out to the links’ 17.4 N weight.</li><li>Showed the motor needs about 1.12 kW of peak power to hold the crank at a constant 600 rpm, and that negative torque means the motor is braking the links.</li></ul></div>
+        <p class="summary">I simulated a steel crank-rocker in SolidWorks Motion to find the torque and power a motor needs to drive it.</p>
+        <p>This was my practice run for SolidWorks Motion before simulating the cart. It taught me to set up a clean motion study and read what a motor actually has to do.</p>
+        <div class="outcomes"><h3>What It Taught Me for the Cart</h3><ul><li>How to fix redundant constraints (9 down to exactly 1 degree of freedom) by choosing joint types, so the solver gives trustworthy forces.</li><li>How to read motor torque and power plots, such as a 0.641 N·m peak torque.</li><li>That negative torque means the motor is braking, the same thing the cart’s motor does when it slows down with the bar on top.</li></ul></div>
         <div class="evidence-grid">
           <figure class="evidence-item fit"><img src="../assets/images/fourbar-cad-assembly-iso.png" alt="Isometric view of the four-bar assembly"><figcaption>The four-bar assembly in SolidWorks</figcaption></figure>
-          <figure class="evidence-item fit"><img src="../assets/images/fourbar-trace-path.png" alt="Closed loop traced by a point on the Extension"><figcaption>Trace path of a point on the extension over one crank turn</figcaption></figure>
-          <figure class="evidence-item fit"><img src="../assets/images/fourbar-torque.png" alt="Line chart of motor torque against crank angle, with the negative region shaded"><figcaption>Motor torque over one crank turn at 20 rpm</figcaption></figure>
-          <figure class="evidence-item fit"><img src="../assets/images/fourbar-reactions.png" alt="Line chart of vertical reaction force on Bearing and NewBearing against crank angle"><figcaption>Vertical reaction force on each bearing</figcaption></figure>
-          <figure class="evidence-item fit"><img src="../assets/images/fourbar-power-600rpm.png" alt="Line chart of motor power over one crank turn at 600 rpm, peaking at 1120 W"><figcaption>Motor power at a constant 600 rpm</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/fourbar-torque.png" alt="Line chart of motor torque against crank angle, with the negative region shaded"><figcaption>Motor torque over one crank turn: the shaded part is the motor braking</figcaption></figure>
         </div>
       </div>
     </section>
@@ -262,13 +259,12 @@ float u = KFF * cmdRPM + KP * (cmdRPM - measRPM);</code></pre>
     <section class="case-grid shell" id="learning-container-door" aria-label="Learning exercise: shipping container door">
       <div><p class="eyebrow">Learning Exercise · Nov 2026</p><h2>Shipping Container Door Mechanism</h2></div>
       <div class="case-copy">
-        <p class="summary">I designed a four-bar linkage that swings a door from the end of a standard 20 ft shipping container up onto its roof, without passing through the container.</p>
-        <p>The container is the fixed link, two rods pinned to its side wall are the cranks, and the door is the coupler. I sized the rods and pivots in Math Illustrations, then modeled every part at full scale in SolidWorks and animated the door between its two positions.</p>
-        <div class="outcomes"><h3>What I Learned</h3><ul><li>Modeled a standard 20 ft ISO container at its real size: 6,096 × 2,438.4 × 2,590.8 mm.</li><li>Sized the linkage in Math Illustrations: rod a 9.38 ft and rod b 5.98 ft, then adjusted them in CAD for the door’s thickness.</li><li>Animated the door lifting off the end, passing over the top front edge, and resting flat on the roof.</li></ul></div>
+        <p class="summary">I designed a four-bar linkage that swings a door from the end of a 20 ft shipping container onto its roof, without passing through the container.</p>
+        <p>I sized the two rods and their pivots in a Math Illustrations sketch, then built every part at full scale in SolidWorks and animated the motion.</p>
+        <div class="outcomes"><h3>What It Taught Me for the Cart</h3><ul><li>How to work a design out by hand first and then check it in SolidWorks, which I did again for the cart by deriving its tipping acceleration and matching it in a motion model.</li><li>That a CAD model needs adjusting from the sketch: the rod lengths changed once the door had real thickness.</li><li>How to animate a mechanism in SolidWorks to check that it moves as planned before anything is built.</li></ul></div>
         <div class="evidence-grid">
-          <figure class="evidence-item fit"><img src="../assets/images/container-math-illustrations-sketch.png" alt="Math Illustrations sketch of the container side profile with the door in its closed, partway, and roof positions and the two rods a and b"><figcaption>Math Illustrations sketch: the door closed, partway up, and on the roof, with rods a and b</figcaption></figure>
-          <figure class="evidence-item fit"><img src="../assets/images/container-cad-assembly-iso.png" alt="Isometric view of the container with the door closed and the two rods on the side"><figcaption>SolidWorks assembly with the door closed across the end</figcaption></figure>
-          <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/shipping-container-door.mp4"></video><figcaption>SolidWorks animation: the door moving from the end of the container to the roof</figcaption></figure>
+          <figure class="evidence-item fit"><img src="../assets/images/container-math-illustrations-sketch.png" alt="Math Illustrations sketch of the container side profile with the door in its closed, partway, and roof positions and the two rods a and b"><figcaption>Sizing sketch: the door closed, partway up, and on the roof</figcaption></figure>
+          <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/shipping-container-door.mp4"></video><figcaption>SolidWorks animation: the door moving from the end to the roof</figcaption></figure>
         </div>
       </div>
     </section>
