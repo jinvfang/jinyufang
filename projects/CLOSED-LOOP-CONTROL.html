@@ -122,10 +122,10 @@
           <tr><td>Gravity</td><td>Applied in both motion studies</td></tr>
         </tbody></table></div>
 
-        <h3>Stage 3: Linear Motor at the Tipping Acceleration</h3>
+        <h3>Stage 3: Linear Motor At The Tipping Acceleration</h3>
         <p>Motion Study 1 drives the cart with a linear motor to find the acceleration at which the bar starts to tip. The simulation put the tipping point at <strong>2.68 ft/s²</strong>, the same value as the Stage 1 theory, so the model needed no correction. The run shown here holds an acceleration just below the limit, 0.8128 m/s² (2.67 ft/s²), for the full 6 s, so the cart runs off the end of the 10 ft floor in the animation.</p>
 
-        <h3>Stage 4: Rotary Motor and Wheels</h3>
+        <h3>Stage 4: Rotary Motor And Wheels</h3>
         <p>Motion Study 2 replaces the linear motor with a rotary motor driving the wheels at the motor’s top speed of 240 rpm (25.13 rad/s), coupled to the cart’s travel through the 4.0 in rack and pinion. <strong>Record time: in this motion study the cart crosses the 10 ft floor in about 2.8 s.</strong></p>
         <div class="evidence-grid">
           <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/cart-motion-study-1.mp4"></video><figcaption>Motion Study 1: linear motor at 0.8128 m/s² (2.67 ft/s²), just below the 2.68 ft/s² tipping point</figcaption></figure>
@@ -133,7 +133,7 @@
           <figure class="evidence-item fit"><img src="../assets/images/cart-cad-sim-iso.png" alt="SolidWorks motion model of the cart and bar on a 10 ft floor"><figcaption>The motion model: 10 ft floor, cart, wheels, and bar</figcaption></figure>
         </div>
 
-        <h3>Stage 5: The Fastest 10 ft-and-Back Profile</h3>
+        <h3>Stage 5: The Fastest 10 ft Out-And-Back Profile</h3>
         <p>The fastest stop-to-stop move accelerates at the limit for as long as possible, then brakes at the limit. With a<sub>tip</sub> = 2.68 ft/s² and no speed limit, each 10 ft leg is a triangle: speed up for half the distance, slow down for the other half.</p>
         <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Result</th><th scope="col">Value</th></tr></thead><tbody>
           <tr><td>Peak speed for the ideal triangle profile</td><td>5.18 ft/s</td></tr>
@@ -244,11 +244,11 @@ float u = KFF * cmdRPM + KP * (cmdRPM - measRPM);</code></pre>
 
     <!-- LEARNING EXERCISES: in-class work that led into this project. -->
     <section class="case-grid shell" id="learning-four-bar" aria-label="Learning exercise: four-bar mechanism">
-      <div><p class="eyebrow">Learning Exercise · Oct–Nov 2026</p><h2>Four-Bar Mechanism Motion Analysis</h2></div>
+      <div><p class="eyebrow">Learning Exercise · Oct 2026 — Nov 2026</p><h2>Four-Bar Mechanism Motion Analysis</h2></div>
       <div class="case-copy">
         <p class="summary">I simulated a steel crank-rocker in SolidWorks Motion to find the torque and power a motor needs to drive it.</p>
         <p>This was my practice run for SolidWorks Motion before simulating the cart. It taught me to set up a clean motion study and read what a motor actually has to do.</p>
-        <div class="outcomes"><h3>What It Taught Me for the Cart</h3><ul><li>How to fix redundant constraints (9 down to exactly 1 degree of freedom) by choosing joint types, so the solver gives trustworthy forces.</li><li>How to read motor torque and power plots, such as a 0.641 N·m peak torque.</li><li>That negative torque means the motor is braking, the same thing the cart’s motor does when it slows down with the bar on top.</li></ul></div>
+        <div class="outcomes"><h3>What It Taught Me For The Cart</h3><ul><li>How to fix redundant constraints (9 down to exactly 1 degree of freedom) by choosing joint types, so the solver gives trustworthy forces.</li><li>How to read motor torque and power plots, such as a 0.641 N·m peak torque.</li><li>That negative torque means the motor is braking, the same thing the cart’s motor does when it slows down with the bar on top.</li></ul></div>
         <div class="evidence-grid">
           <figure class="evidence-item fit"><img src="../assets/images/fourbar-cad-assembly-iso.png" alt="Isometric view of the four-bar assembly"><figcaption>The four-bar assembly in SolidWorks</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/fourbar-torque.png" alt="Line chart of motor torque against crank angle, with the negative region shaded"><figcaption>Motor torque over one crank turn: the shaded part is the motor braking</figcaption></figure>
@@ -261,7 +261,7 @@ float u = KFF * cmdRPM + KP * (cmdRPM - measRPM);</code></pre>
       <div class="case-copy">
         <p class="summary">I designed a four-bar linkage that swings a door from the end of a 20 ft shipping container onto its roof, without passing through the container.</p>
         <p>I sized the two rods and their pivots in a Math Illustrations sketch, then built every part at full scale in SolidWorks and animated the motion.</p>
-        <div class="outcomes"><h3>What It Taught Me for the Cart</h3><ul><li>How to work a design out by hand first and then check it in SolidWorks, which I did again for the cart by deriving its tipping acceleration and matching it in a motion model.</li><li>That a CAD model needs adjusting from the sketch: the rod lengths changed once the door had real thickness.</li><li>How to animate a mechanism in SolidWorks to check that it moves as planned before anything is built.</li></ul></div>
+        <div class="outcomes"><h3>What It Taught Me For The Cart</h3><ul><li>How to work a design out by hand first and then check it in SolidWorks, which I did again for the cart by deriving its tipping acceleration and matching it in a motion model.</li><li>That a CAD model needs adjusting from the sketch: the rod lengths changed once the door had real thickness.</li><li>How to animate a mechanism in SolidWorks to check that it moves as planned before anything is built.</li></ul></div>
         <div class="evidence-grid">
           <figure class="evidence-item fit"><img src="../assets/images/container-math-illustrations-sketch.png" alt="Math Illustrations sketch of the container side profile with the door in its closed, partway, and roof positions and the two rods a and b"><figcaption>Sizing sketch: the door closed, partway up, and on the roof</figcaption></figure>
           <figure class="evidence-item"><video controls muted playsinline preload="metadata" src="../assets/videos/shipping-container-door.mp4"></video><figcaption>SolidWorks animation: the door moving from the end to the roof</figcaption></figure>

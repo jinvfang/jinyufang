@@ -23,7 +23,7 @@
       <a class="back-link" href="../index.html#projects">← All Projects</a>
       <p class="eyebrow">Chemistry</p>
       <h1>Life Detection for the Mars Rover</h1>
-      <div class="project-meta"><span>Life Detection Member</span><span>BU Mars Rover Club</span><span>Oct 2024 — Present</span></div>
+      <div class="project-meta"><span>Life Detection Member</span><span>Mars Rover Club, Boston University</span><span>Oct 2024 — Present</span></div>
     </header>
 
     <!-- ADD, REMOVE, OR REPLACE IMAGES. The first image is the large hero image. -->
@@ -31,10 +31,17 @@
       <img src="../assets/images/mars-rover-onboarding-assembly.png" alt="Fusion 360 assembly of a servo-driven rack-and-pinion cuvette holder under a funnel">
     </section>
 
-    <!-- EDIT PROJECT DESCRIPTION -->
-    <section class="case-grid detail-row shell"><h2>Goal</h2><div class="case-copy"><p>The life detection team looks for chemical signs of life in soil. I write the lab procedures that test for those signs, and I design hardware that helps handle the samples.</p></div></section>
+    <!-- EDIT PROJECT DESCRIPTION AND OUTCOMES -->
+    <section class="case-grid shell">
+      <div><p class="eyebrow">Project overview</p><h2>Turning Signs Of Life Into Color Changes.</h2></div>
+      <div class="case-copy">
+        <p class="summary">On the BU Mars Rover Club’s life detection team, I write the lab procedures that test soil for chemical signs of life, and I design hardware that helps handle the samples.</p>
+        <p>Each assay turns a sign of life into a color change that a UV-Vis spectrophotometer can measure, with controls that rule out minerals. Alongside the assays, I work on organic carbon methods and built a cuvette holder for my onboarding project.</p>
+        <div class="outcomes"><h3>Key Work &amp; Outcomes</h3><ul><li>Wrote three UV-Vis assay procedures (TMB, TMPD, and DNS) that test soil for enzymes and sugars made by living things.</li><li>Ran the TMB and TMPD assays on common soil; the DNS assay is written but not yet run.</li><li>Built heat-killed soil controls into the procedures so iron and manganese minerals can’t cause a false positive.</li><li>Designed procedures for measuring organic carbon in soil and tested configurations for Organisense.</li><li>Designed, simulated, and 3D printed a servo-driven rack-and-pinion cuvette holder in Fusion 360.</li></ul></div>
+      </div>
+    </section>
 
-    <section class="case-grid detail-row shell"><h2>Soil Assays</h2><div class="case-copy"><p>I wrote three assay procedures. Each one turns a sign of life into a color change that a UV-Vis spectrophotometer can measure.</p>
+    <section class="case-grid shell" aria-label="Soil assays"><div><p class="eyebrow">Soil assays</p><h2>Three Color-Change Assays</h2></div><div class="case-copy"><p class="summary">I wrote three assay procedures. Each one turns a sign of life into a color change that a UV-Vis spectrophotometer can measure.</p>
       <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Assay</th><th scope="col">What it detects</th><th scope="col">Color change</th><th scope="col">Read at</th><th scope="col">Status</th></tr></thead><tbody>
         <tr><td>TMB</td><td>Peroxidase enzymes, made by bacteria, fungi, and plants</td><td>Colorless to blue, then yellow in acid</td><td>450&nbsp;nm</td><td>Run on common soil</td></tr>
         <tr><td>TMPD</td><td>Cytochrome c oxidase, used by cells that breathe oxygen</td><td>Colorless to blue-purple</td><td>610&nbsp;nm</td><td>Run on common soil</td></tr>
@@ -46,11 +53,11 @@
         <figure class="evidence-item fit"><img src="../assets/images/mars-rover-dns-reaction.png" alt="Chemical structures showing yellow 3,5-dinitrosalicylic acid reduced to orange-red 3-amino-5-nitrosalicylic acid"><figcaption>DNS: reducing sugars turn the yellow reagent orange-red.</figcaption></figure>
       </div></div></section>
 
-    <section class="case-grid detail-row shell"><h2>Telling Life From Minerals</h2><div class="case-copy"><p>Iron and manganese minerals in soil can change the color of TMB and TMPD with no life present. To avoid a false positive, both procedures compare each sample with the same soil after autoclaving, which destroys enzymes but leaves the minerals. Only color above that heat-killed control counts as biological.</p><p>The TMB procedure also runs each sample with and without hydrogen peroxide, because peroxidases need it and manganese oxides do not.</p></div></section>
+    <section class="case-grid shell" aria-label="Controls"><div><p class="eyebrow">Controls</p><h2>Telling Life From Minerals</h2></div><div class="case-copy"><p class="summary">The TMB and TMPD tests are compared with heat-killed soil, so only biological color counts.</p><p>Iron and manganese minerals in soil can change the color of TMB and TMPD with no life present. To avoid a false positive, both procedures compare each sample with the same soil after autoclaving, which destroys enzymes but leaves the minerals. Only color above that heat-killed control counts as biological.</p><p>The TMB procedure also runs each sample with and without hydrogen peroxide, because peroxidases need it and manganese oxides do not.</p></div></section>
 
-    <section class="case-grid detail-row shell"><h2>Organic Carbon</h2><div class="case-copy"><p>I researched total organic carbon methods and designed procedures for measuring organic carbon in soil. I also tested pipette, agitation, and reaction configurations for Organisense, which analyzes organic carbon in soil.</p></div></section>
+    <section class="case-grid shell" aria-label="Organic carbon"><div><p class="eyebrow">Organic carbon</p><h2>Measuring Organic Carbon</h2></div><div class="case-copy"><p class="summary">I also work on methods for measuring the organic carbon in soil.</p><p>I researched total organic carbon methods and designed procedures for measuring organic carbon in soil. I also tested pipette, agitation, and reaction configurations for Organisense, which analyzes organic carbon in soil.</p></div></section>
 
-    <section class="case-grid detail-row shell"><h2>Cuvette Holder</h2><div class="case-copy"><p>For my onboarding project in September 2026, I designed and 3D printed a holder that moves sample cuvettes into position under a funnel. A servo turns a pinion gear that drives a straight rack, so one motor lines up each of four cuvettes in turn.</p><p>I modeled each part in Fusion 360 and simulated the motion to confirm that every cuvette lands under the funnel before printing.</p><div class="evidence-grid">
+    <section class="case-grid shell" aria-label="Cuvette holder"><div><p class="eyebrow">Cuvette holder</p><h2>A Servo-Driven Cuvette Holder</h2></div><div class="case-copy"><p class="summary">One servo lines up four cuvettes under a funnel, one at a time.</p><p>For my onboarding project in September 2026, I designed and 3D printed a holder that moves sample cuvettes into position under a funnel. A servo turns a pinion gear that drives a straight rack, so one motor lines up each of four cuvettes in turn.</p><p>I modeled each part in Fusion 360 and simulated the motion to confirm that every cuvette lands under the funnel before printing.</p><div class="evidence-grid">
       <figure class="evidence-item fit"><img src="../assets/images/mars-rover-onboarding-exploded.png" alt="Exploded view of the funnel, pinion gear, rack, cuvette holder, and servo"><figcaption>Exploded view: funnel, pinion, rack, cuvette holder, and servo</figcaption></figure>
       <figure class="evidence-item fit"><img src="../assets/images/mars-rover-onboarding-funnel.png" alt="CAD model of the funnel"><figcaption>Funnel that sits above the cuvettes</figcaption></figure>
       <figure class="evidence-item fit"><img src="../assets/images/mars-rover-onboarding-servo.png" alt="CAD model of the servo motor"><figcaption>Servo motor that drives the pinion</figcaption></figure>
