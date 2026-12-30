@@ -87,7 +87,7 @@
       <div><p class="eyebrow">First linear stage</p><h2>Starting With One Axis</h2></div>
       <div class="case-copy">
         <p class="summary">Before designing the gantry, we built and tested a single linear stage.</p>
-        <p>The first stage used a NEMA 17 stepper turning a lead screw through a flexible coupler. A brass nut drove a foam-board carriage along the screw, with a pillow-block bearing supporting the far end. We drove it with G-code through Marlin firmware, configured at 400 steps/mm for the 8 mm-per-turn lead screw, then stacked two stages into an in-class plotter.</p>
+        <p>The first stage used a NEMA 17 stepper turning a lead screw through a flexible coupler. A brass nut drove a foam-board carriage along the screw, with a pillow-block bearing supporting the far end. We drove it with G-code through Marlin firmware, configured at 400 steps/mm for the 8 mm-per-turn lead screw, then stacked two stages into an <a class="inline-link" href="#learning-plotter">in-class plotter</a>.</p>
         <p>For the fishing game, we kept the NEMA 17 motors and the MKS Base board but switched to timing belts running on 80/20 aluminum extrusion. Belts move a carriage much faster than a lead screw, which a game needs, and the extrusion serves as both the frame and the rail.</p>
         <div class="evidence-grid">
           <figure class="evidence-item"><img src="../assets/images/prototype motor.jpeg" alt="First linear stage: a NEMA 17 stepper driving a lead screw through a flexible coupler, moving a foam-board carriage"><figcaption>First linear stage: stepper, coupler, lead screw, brass nut carriage, and end bearing</figcaption></figure>
@@ -243,6 +243,24 @@ float ramp(float current, float target, float dt) {
           <figure class="evidence-item"><img src="../assets/images/cf-overview-2.jpg" alt="The finished machine with its joystick controller and electronics box"><figcaption>The full setup with the joystick and electronics box</figcaption></figure>
           <figure class="evidence-item fit"><img src="../assets/images/carnival-fishing-cad.png" alt="SolidWorks render of the full carnival fishing assembly"><figcaption>The CAD model the build was based on</figcaption></figure>
           <figure class="evidence-item"><video controls preload="metadata" src="../assets/videos/carnival-fishing-demo.mp4"></video><figcaption>Demo: the fish plate turning beneath the gantry</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNING EXERCISES: in-class work that led into this project. -->
+    <section class="case-grid shell" id="learning-plotter" aria-label="Learning exercise: in-class plotter">
+      <div><p class="eyebrow">Learning Exercise · Sep 2026</p><h2>In-Class Plotter</h2></div>
+      <div class="case-copy">
+        <p class="summary">In class, we stacked two lead-screw stages at right angles into an X–Y plotter that draws shapes with a marker from G-code.</p>
+        <p>The exercise taught us to get one axis moving accurately and then coordinate two, using the same NEMA 17 motors, MKS Base board, and Marlin firmware that later drove this game. The circle took three lines of G-code: lower the marker, draw a 25 mm-radius arc with <code>G02</code>, and lift the marker.</p>
+        <pre class="code-block"><code>g1 e25 f250              ; lower the marker
+g02 x0 y25 i25 j0 f1000  ; clockwise arc, 25 mm radius
+g1 e0 f250               ; lift the marker</code></pre>
+        <div class="outcomes"><h3>What I Learned</h3><ul><li>Stacked two linear stages at right angles to make an X–Y plotter.</li><li>Drove both axes from an MKS Base board using G-code.</li><li>Drew a square and a circle with a marker as motion tests.</li></ul></div>
+        <div class="evidence-grid">
+          <figure class="evidence-item"><img src="../assets/images/plotter-setup.jpg" alt="The two-axis plotter with a red marker in its holder over the paper"><figcaption>The plotter: one lead-screw stage stacked on the other, with the marker holder</figcaption></figure>
+          <figure class="evidence-item"><img src="../assets/images/plotter-drawings.jpg" alt="Paper with a red square and circle drawn by the plotter"><figcaption>The square and circle the plotter drew</figcaption></figure>
+          <figure class="evidence-item"><video controls preload="metadata" src="../assets/videos/redcircle.mp4"></video><figcaption>Drawing a circle from G-code</figcaption></figure>
         </div>
       </div>
     </section>
